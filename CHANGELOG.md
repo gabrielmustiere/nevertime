@@ -7,6 +7,19 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-07 — Labo React & composants UX React
+
+### ✨ Fonctionnel
+- **Page « Labo React »** — un nouvel onglet React, visible sur le web et dans les apps iOS et Android, affiche les opérations du compte courant avec leurs dates en français, un état de chargement, un message d'erreur et un bouton « Recharger ».
+
+### 🔧 Technique
+- **Composants React via Symfony UX React** — les composants s'écrivent en JSX dans `assets/react/src/`, compilés par Babel vers `assets/react/build/`. React, ReactDOM et `date-fns` passent par l'importmap. Aucun bundler n'est ajouté.
+- **Chargement à la demande** — une page sans composant ne charge que le cœur de React (≈ 3,7 ko gzip). ReactDOM et le composant arrivent au montage. Chaque nouveau composant se déclare dans `assets/react/components.js`.
+- **API JSON** `GET /api/comptes/{id}/transactions`, protégée par la session. Le composant envoie `X-Requested-With` pour qu'un appel sans session ne devienne pas la page de retour après login.
+- **Build** : `npm run react:build` est intégré à `make install`, `make build` et `make prod`, avec un worker `react` en dev. Sans le JS compilé, toutes les pages répondent 500.
+- **ADR-0005** (statut `proposed`) et story 003 : choix d'UX React + Babel CLI sans bundler, avec les limites constatées.
+- **Tests** : 5 tests fonctionnels (API, page, contrat XHR), 3 tests E2E Playwright, trait `LogsInAdmin` pour mutualiser le login.
+
 ## [1.8.0] - 2026-12-07 — Labo SCA & bridge natif Treezor
 
 ### ✨ Fonctionnel
@@ -198,7 +211,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Frontend Tailwind CSS avec Symfony UX (Stimulus, AssetMapper).
 - Automatisation via Symfony CLI (watch Tailwind, services Docker).
 
-[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.7.1...v1.8.0
 [1.7.1]: https://github.com/gabrielmustiere/nevertime/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/gabrielmustiere/nevertime/releases/tag/v1.7.0
