@@ -9,17 +9,17 @@ Squelette d'application Symfony pré-configuré avec les outils modernes de dév
 
 ## Stack
 
-- **Framework** : Symfony 8.0 / PHP 8.5+
+- **Framework** : Symfony 8.2 / PHP 8.5+
 - **Serveur local** : Symfony CLI (proxy HTTPS `*.wip`)
 - **Base de données** : SQLite (fichier local, zéro infra)
 - **Design system** : "Paper" (voir [`DESIGN.md`](DESIGN.md)) — Tailwind CSS 4.3, Flowbite 4 (drawer, toasts, datepicker), Symfony UX Toolkit (`<twig:Button>`, `tailwind_merge`)
 - **Assets** : Tailwind CSS 4 + Symfony UX (Stimulus, Icons, Live Component, Turbo)
 - **E-mails** : Mailpit pour la capture en développement
 - **Auth** : Authentification par formulaire (email/password)
-- **Tests** : PHPUnit 13 (Unit + Functional) + Playwright 1.60 (E2E)
+- **Tests** : PHPUnit 13 (Unit + Functional) + Playwright 1.65 (E2E)
 - **Qualité** : PHPStan (level 9) + PHP-CS-Fixer
 - **Async** : Symfony Messenger (transport Doctrine)
-- **AI** : Serveurs MCP intégrés (Symfony AI Mate, Playwright, Chrome DevTools)
+- **AI** : Symfony AI Mate (CLI `vendor/bin/mate`) + serveurs MCP intégrés (Playwright, Chrome DevTools)
 
 ## Prérequis
 
@@ -27,7 +27,7 @@ Squelette d'application Symfony pré-configuré avec les outils modernes de dév
 - [Composer](https://getcomposer.org/)
 - [Symfony CLI](https://symfony.com/download)
 - [Docker](https://www.docker.com/) (uniquement pour Mailpit)
-- [Node.js 22+](https://nodejs.org/) (pour Playwright et Tailwind)
+- [Node.js 26+](https://nodejs.org/) (pour Playwright et Tailwind)
 
 ## Démarrer depuis ce template
 
@@ -70,7 +70,7 @@ Toutes les opérations courantes passent par `make`. Lancez `make help` pour la 
 ## Accès aux services
 
 - **Application** : https://template.wip
-- **Mailpit (UI web)** : http://localhost:8027
+- **Mailpit (UI web)** : http://localhost:8033
 - **Base SQLite (dev)** : `var/data.db` — accessible via `sqlite3 var/data.db`
 - **Base SQLite (test)** : `var/data_test.db`
 
@@ -102,13 +102,14 @@ Exemple : le composant `<twig:Button>` (`templates/components/Button.html.twig`)
 
 ## Serveurs MCP (Claude Code)
 
-Le fichier `.mcp.json` configure trois serveurs MCP pour l'assistance IA :
+Le fichier `.mcp.json` configure deux serveurs MCP pour l'assistance IA :
 
 | Serveur             | Description                                                    |
 |---------------------|----------------------------------------------------------------|
-| **symfony-ai-mate** | Accès au profiler Symfony, logs Monolog, services du container |
 | **playwright**      | Automatisation navigateur pour tests et debug                  |
 | **chrome-devtools** | Interaction avec Chrome via DevTools Protocol                  |
+
+Symfony AI Mate (profiler, logs Monolog, services du container) n'est plus un serveur MCP depuis la 0.13 : il s'utilise via `vendor/bin/mate tools:list` / `tools:call` (voir `mate/AGENT_INSTRUCTIONS.md`).
 
 ## Licence
 
