@@ -7,6 +7,19 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-07 — Labo SCA & bridge natif Treezor
+
+### ✨ Fonctionnel
+- **Page « Labo SCA »** — un nouvel onglet SCA, visible dans les apps iOS et Android, permet d'activer un wallet, de signer un virement factice, de changer le PIN et de supprimer le wallet. Hors de l'app mobile, la page indique qu'elle n'y est pas disponible.
+- **PIN et récapitulatif natifs** — le virement s'affiche dans un écran de l'app (montant, bénéficiaire, IBAN, libellé), puis se valide par PIN à 6 chiffres ou par biométrie. Le PIN ne passe jamais par la page web.
+- **Verrouillage du wallet** — après 3 PIN erronés, le wallet est verrouillé et doit être supprimé puis réactivé.
+
+### 🔧 Technique
+- **Bridge component `sca`** (Swift et Kotlin) entre la page web et un faux SDK SCA qui signe en ES256 ; l'interface `ScaSdk` pourra accueillir le vrai SDK Treezor.
+- **Faux « Treezor » côté Symfony** : entité `ScaWallet` avec sa migration, activation par code à usage unique valable 20 minutes, vérification de la signature et du contenu signé. L'endpoint d'activation est public (sans session).
+- **ADR-0004** (statut `proposed`) et story 002 : choix du SDK mobile Treezor via bridge Hotwire Native, avec diagramme d'interactions.
+- **Tests** : 18 tests unitaires et 7 fonctionnels sur le flux SCA ; dépendance Android `androidx.biometric` ajoutée.
+
 ## [1.7.1] - 2026-12-07 — Renommage du projet en Nevertime
 
 ### ✨ Fonctionnel
@@ -185,7 +198,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Frontend Tailwind CSS avec Symfony UX (Stimulus, AssetMapper).
 - Automatisation via Symfony CLI (watch Tailwind, services Docker).
 
-[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.7.1...HEAD
+[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.7.1...v1.8.0
 [1.7.1]: https://github.com/gabrielmustiere/nevertime/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/gabrielmustiere/nevertime/releases/tag/v1.7.0
 [1.6.0]: https://github.com/gabrielmustiere/symfony-template/compare/v1.5.1...v1.6.0
