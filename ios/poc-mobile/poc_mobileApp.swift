@@ -19,7 +19,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             let script = WKUserScript(source: js, injectionTime: .atDocumentEnd, forMainFrameOnly: false)
             configuration.userContentController.addUserScript(script)
             let webView = WKWebView(frame: .zero, configuration: configuration)
-            webView.scrollView.contentInsetAdjustmentBehavior = .always
+            // Plein écran : les safe areas sont gérées côté web (viewport-fit=cover + env(safe-area-inset-*)).
+            webView.scrollView.contentInsetAdjustmentBehavior = .never
             return webView
         }
 
