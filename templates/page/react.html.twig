@@ -1,0 +1,28 @@
+{% extends 'bank/base.html.twig' %}
+
+{% block title %}React · Nevertime Solutions{% endblock %}
+
+{% block body %}
+    <header class="bg-gradient-to-br from-[#0a2540] to-[#16386b] pb-8 pt-[calc(1.5rem+env(safe-area-inset-top))] text-white">
+      <div class="mx-auto max-w-2xl px-5">
+        <div class="flex items-center gap-3">
+            <span class="grid size-10 place-items-center rounded-full bg-white/15">
+                <twig:ux:icon name="tabler:brand-react" class="size-5.5"/>
+            </span>
+            <div>
+                <h1 class="font-display text-xl font-bold tracking-tight">Labo React</h1>
+                <p class="text-xs text-white/60">Symfony UX React · JSX compilé par Babel</p>
+            </div>
+        </div>
+        <p class="mt-4 text-sm text-white/70">
+            POC story 003 : un composant React (JSX + date-fns) monté dans une page Twig, qui appelle l'API du projet.
+        </p>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-2xl px-4 pt-6" data-test="react-island">
+        <div {{ react_component('AccountTransactions', {
+            endpoint: path('api_account_transactions', { id: 'courant' }),
+        }) }}></div>
+    </div>
+{% endblock %}

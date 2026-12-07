@@ -29,6 +29,15 @@ final class PageController extends AbstractController
         return $this->render('page/webauthn.html.twig');
     }
 
+    #[Route(
+        path: '/react',
+        name: 'app_react'
+    )]
+    public function react(): Response
+    {
+        return $this->render('page/react.html.twig');
+    }
+
     /**
      * @throws TransportExceptionInterface
      */

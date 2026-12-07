@@ -3,6 +3,9 @@ framework:
         # The paths to make available to the asset mapper.
         paths:
             - assets/
+        # Sources JSX non servies : seul le JS compilé (assets/react/build/) l'est.
+        excluded_patterns:
+            - '*/assets/react/src/*'
         missing_import_mode: strict
 
 when@prod:

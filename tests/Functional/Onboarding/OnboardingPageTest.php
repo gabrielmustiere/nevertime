@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\Functional\Onboarding;
 
-use App\Repository\UserRepository;
+use App\Tests\Functional\LogsInAdmin;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class OnboardingPageTest extends WebTestCase
 {
+    use LogsInAdmin;
+
     public function testRouteIsPublicAndRendersFirstStep(): void
     {
         // Asset vitrine : accessible sans authentification.
@@ -32,12 +34,7 @@ final class OnboardingPageTest extends WebTestCase
     public function testHomeExposesCtaToOnboarding(): void
     {
         $client = static::createClient();
-        $repository = static::getContainer()->get(UserRepository::class);
-        self::assertInstanceOf(UserRepository::class, $repository);
-
-        $user = $repository->findOneBy(['email' => 'admin@example.com']);
-        self::assertNotNull($user, 'La fixture admin@example.com doit être chargée en base de test.');
-        $client->loginUser($user);
+        $this->logInAdmin($client);
 
         $client->request('GET', '/');
 

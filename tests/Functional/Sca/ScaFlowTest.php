@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace App\Tests\Functional\Sca;
 
-use App\Repository\UserRepository;
+use App\Tests\Functional\LogsInAdmin;
 use App\Tests\Unit\Sca\JwsSigner;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class ScaFlowTest extends WebTestCase
 {
+    use LogsInAdmin;
+
     private const array TRANSFER = [
         'amount' => '125.00',
         'currency' => 'EUR',
@@ -40,7 +42,7 @@ final class ScaFlowTest extends WebTestCase
 
     public function testPageExplainsItOnlyWorksInTheApp(): void
     {
-        $this->login();
+        $this->logInAdmin($this->client);
         $this->client->request('GET', '/sca');
 
         self::assertResponseIsSuccessful();
@@ -50,7 +52,7 @@ final class ScaFlowTest extends WebTestCase
 
     public function testWriteEndpointsRequireJson(): void
     {
-        $this->login();
+        $this->logInAdmin($this->client);
         $this->client->request('POST', '/sca/wallet');
 
         self::assertResponseStatusCodeSame(404);
@@ -58,7 +60,7 @@ final class ScaFlowTest extends WebTestCase
 
     public function testEnrollThenSignTransfer(): void
     {
-        $this->login();
+        $this->logInAdmin($this->client);
         $signer = new JwsSigner();
         $activationCode = $this->createWallet();
 
@@ -76,7 +78,7 @@ final class ScaFlowTest extends WebTestCase
 
     public function testTransferWithAlteredBodyIsRejected(): void
     {
-        $this->login();
+        $this->logInAdmin($this->client);
         $signer = new JwsSigner();
         $this->json('POST', '/fake-treezor/sca/activate', ['activationCode' => $this->createWallet(), 'publicKey' => $signer->publicKeyPem()]);
 
@@ -88,7 +90,7 @@ final class ScaFlowTest extends WebTestCase
 
     public function testActivationCodeIsSingleUse(): void
     {
-        $this->login();
+        $this->logInAdmin($this->client);
         $activationCode = $this->createWallet();
         $this->json('POST', '/fake-treezor/sca/activate', ['activationCode' => $activationCode, 'publicKey' => new JwsSigner()->publicKeyPem()]);
 
@@ -100,7 +102,7 @@ final class ScaFlowTest extends WebTestCase
 
     public function testDeletedWalletNoLongerSigns(): void
     {
-        $this->login();
+        $this->logInAdmin($this->client);
         $signer = new JwsSigner();
         $this->json('POST', '/fake-treezor/sca/activate', ['activationCode' => $this->createWallet(), 'publicKey' => $signer->publicKeyPem()]);
 
@@ -109,15 +111,6 @@ final class ScaFlowTest extends WebTestCase
 
         $this->json('POST', '/sca/transfer', ['body' => self::TRANSFER, 'sca' => $signer->sign('http://localhost/sca/transfer', self::TRANSFER)]);
         self::assertResponseStatusCodeSame(422);
-    }
-
-    private function login(): void
-    {
-        $repository = static::getContainer()->get(UserRepository::class);
-        self::assertInstanceOf(UserRepository::class, $repository);
-        $user = $repository->findOneBy(['email' => 'admin@example.com']);
-        self::assertNotNull($user, 'La fixture admin@example.com doit être chargée en base de test.');
-        $this->client->loginUser($user);
     }
 
     private function createWallet(): string

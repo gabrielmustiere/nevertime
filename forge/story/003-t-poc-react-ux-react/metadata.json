@@ -1,0 +1,38 @@
+{
+  "version": 3,
+  "title": "Plan technique — POC React : composant React via Symfony UX React, appelant l'API du projet",
+  "created": "2026-12-07",
+  "updated": "2026-12-07",
+  "tags": [
+    "react",
+    "symfony-ux",
+    "ux-react",
+    "asset-mapper",
+    "babel",
+    "api",
+    "poc",
+    "hotwire-native"
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-07",
+      "type": "Création",
+      "description": "Plan du POC : îlot React (JSX compilé par Babel CLI, date-fns via importmap) monté par UX React sur une page labo /react, appelant GET /api/comptes/{id}/transactions ; validation web + Android + iOS."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "Implémentation",
+      "description": "Étapes 1-5 et 7 livrées, étape 6 validée sur Android seulement (iOS à dérouler à la main). PHPUnit 51 tests, E2E 7/7, PHPStan/CS verts. Écarts : lib npm = date-fns (choix utilisateur) au lieu de react-query ; date-fns/locale remplacé par date-fns/locale/fr (780 ko → 7 ko) ; Babel `development: false` (sinon jsxDEV) ; react_component() placé dans une <div> ; prop unique `endpoint` ; E2E dans tests/e2e/ ; React chargé sur toutes les pages (≈ 91 ko gzip avec date-fns), consigné dans l'ADR-0005."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "Review",
+      "description": "Corrections requises : 0 bloquant, 2 importants ([BUG] cible de redirection après login, [CONV] sélecteurs E2E), 3 mineurs."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "Review",
+      "description": "Prêt à commiter ; 2 importants et 3 mineurs corrigés : [BUG] cible de redirection après login, [CONV] sélecteurs E2E data-test, [BUG] date selon le fuseau, [PERF] React chargé à la demande, [STYLE] trait LogsInAdmin."
+    }
+  ]
+}

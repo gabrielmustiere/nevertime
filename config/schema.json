@@ -6491,6 +6491,28 @@
                 },
                 "description": "Property info configuration"
             },
+            "react": {
+                "$ref": "#/$defs/types/object_null",
+                "properties": {
+                    "controllers_path": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "%kernel.project_dir%/assets/react/controllers",
+                        "description": "The path to the directory where React controller components are stored - relevant only when using symfony/asset-mapper."
+                    },
+                    "name_glob": {
+                        "$ref": "#/$defs/types/array_null",
+                        "items": {
+                            "$ref": "#/$defs/types/scalar"
+                        },
+                        "default": [
+                            "*.js",
+                            "*.jsx"
+                        ],
+                        "description": "The glob patterns to use to find React controller components inside of controllers_path"
+                    }
+                },
+                "additionalProperties": false
+            },
             "router": {
                 "anyOf": [
                     {
@@ -11615,6 +11637,9 @@
         "property_info": {
             "$ref": "#/$defs/nodes/property_info"
         },
+        "react": {
+            "$ref": "#/$defs/nodes/react"
+        },
         "router": {
             "$ref": "#/$defs/nodes/router"
         },
@@ -11718,6 +11743,9 @@
                 },
                 "property_info": {
                     "$ref": "#/$defs/nodes/property_info"
+                },
+                "react": {
+                    "$ref": "#/$defs/nodes/react"
                 },
                 "router": {
                     "$ref": "#/$defs/nodes/router"
@@ -11824,6 +11852,9 @@
                 "property_info": {
                     "$ref": "#/$defs/nodes/property_info"
                 },
+                "react": {
+                    "$ref": "#/$defs/nodes/react"
+                },
                 "router": {
                     "$ref": "#/$defs/nodes/router"
                 },
@@ -11928,6 +11959,9 @@
                 },
                 "property_info": {
                     "$ref": "#/$defs/nodes/property_info"
+                },
+                "react": {
+                    "$ref": "#/$defs/nodes/react"
                 },
                 "router": {
                     "$ref": "#/$defs/nodes/router"

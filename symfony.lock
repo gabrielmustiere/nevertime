@@ -358,6 +358,18 @@
     "symfony/ux-native": {
         "version": "v3.1.0"
     },
+    "symfony/ux-react": {
+        "version": "3.8",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "3.4",
+            "ref": "1fd6b362511456064d80779d8774707a685f6f1b"
+        },
+        "files": [
+            "assets/react/controllers/Hello.jsx"
+        ]
+    },
     "symfony/ux-toolkit": {
         "version": "v3.0.0"
     },

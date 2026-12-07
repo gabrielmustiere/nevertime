@@ -13,6 +13,7 @@ init: install db-reset ## Installation complète (deps + DB + fixtures)
 install: ## Installe les dépendances PHP, JS et Playwright
 	symfony composer install
 	npm install
+	npm run react:build
 	npx playwright install chromium
 	symfony console tailwind:build
 
@@ -26,6 +27,7 @@ prod: ## Bascule l'app en mode prod (env + build minifié + cache)
 		|| echo "APP_SECRET=$$(openssl rand -hex 16)" >> .env.local
 	symfony console cache:clear --no-debug
 	symfony console tailwind:build --minify
+	npm run react:build
 	symfony console asset-map:compile
 	@echo "✅ Application en mode PROD"
 
@@ -95,8 +97,9 @@ php-cs-check: ## Vérifie le code style sans modifier (mode CI)
 
 lint: php-cs-check phpstan ## Lint en lecture seule (CS-Fixer dry-run + PHPStan)
 
-build: ## Build des assets (Tailwind + AssetMapper)
+build: ## Build des assets (Tailwind + JSX React + AssetMapper)
 	symfony console tailwind:build --minify
+	npm run react:build
 	symfony console asset-map:compile
 
 quality: php-cs-fix phpstan build ## Lance toute la QA en mode dev (CS Fixer + PHPStan + build)

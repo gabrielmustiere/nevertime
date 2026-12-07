@@ -4,10 +4,15 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@babel/cli": "^8.1.5",
+    "@babel/core": "^8.1.5",
+    "@babel/preset-react": "^8.1.5",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11"
   },
   "scripts": {
-    "test:e2e": "npx playwright test"
+    "test:e2e": "npx playwright test",
+    "react:build": "babel assets/react/src --out-dir assets/react/build --out-file-extension .js",
+    "react:watch": "npm run react:build -- --watch"
   }
 }

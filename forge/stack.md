@@ -10,7 +10,7 @@ Template Symfony 8 **mobile-first** : un monolithe full-stack Symfony rendu en H
 |---|---|
 | Langage(s) | PHP 8.5, Kotlin (JVM 11), Swift, TypeScript (config Playwright) |
 | Backend | Symfony 8.2 |
-| Frontend | AssetMapper + Symfony UX (Stimulus, Turbo) + Tailwind CSS 4 |
+| Frontend | AssetMapper + Symfony UX (Stimulus, Turbo, React) + Tailwind CSS 4 |
 | Mobile | Hotwire Native iOS 1.3.1 / Android 1.4.1 |
 | Données | SQLite + Meilisearch (recherche) |
 | Ops | Symfony CLI (local), Docker (Mailpit + Meilisearch, dev uniquement) |
@@ -38,6 +38,7 @@ Template Symfony 8 **mobile-first** : un monolithe full-stack Symfony rendu en H
 - **CSS** : Tailwind CSS `^4.3.5` (binaire `v4.3.5`) via `symfonycasts/tailwind-bundle` `^1.0` — source : `package.json`, `composer.json`
 - **UI kit** : Flowbite `4.0.2` (drawer, toasts, datepicker) + Symfony UX Toolkit + `tales-from-a-dev/twig-tailwind-extra` (variants `html_cva`, `tailwind_merge`) — source : `package.json`, `importmap.php`, `composer.json`
 - **JS interactif** : Symfony UX — Stimulus `3.2.2`, Turbo `8.0.23` (préchargement au survol actif : `data-turbo-prefetch="false"` sur les liens GET à effet de bord), Live Component, Icons, ux-native — source : `importmap.php`, `composer.json`
+- **Composants React** : `symfony/ux-react` 3.8, React `19.3.1` via importmap ; JSX de `assets/react/src/` compilé par Babel CLI (`babel.config.json`, `npm run react:build`, worker `react`) vers `assets/react/build/` (gitignoré) ; composants déclarés en `React.lazy()` dans `assets/react/components.js`, contrôleur UX React en `fetch: lazy` : ReactDOM et les composants ne sont chargés que sur les pages qui en montent un (cf. ADR-0005) — source : `composer.json`, `importmap.php`, `package.json`, `.symfony.local.yaml`
 - **Bridge natif** : `@hotwired/hotwire-native-bridge` `1.2.2` (communication WebView ↔ couche native) — source : `importmap.php`
 - **Design system** : « Paper » — tokens (couleurs, typographies Roboto/Montserrat/PT Mono) dans `assets/styles/app.css` — source : `DESIGN.md`, `forge/adr/0001-stack-front-paper-flowbite-ux-toolkit.md`
 

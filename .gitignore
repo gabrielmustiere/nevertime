@@ -57,3 +57,8 @@ node_modules
 
 # Settings Claude locaux
 **/.claude/settings.local.json
+
+###> symfony/ux-react ###
+# JS compilé par Babel depuis assets/react/src (artefact de build, cf. npm run react:build).
+/assets/react/build/
+###< symfony/ux-react ###
