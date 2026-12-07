@@ -10,7 +10,7 @@ use App\Enum\Type\TransactionCategory;
 /**
  * Mapping pur entre une Transaction de démo et son document Meilisearch.
  *
- * @phpstan-type Document array{id: string, accountId: string, label: string, categoryValue: string, categoryLabel: string, amountCents: int, timestamp: int}
+ * @phpstan-type Document array{id: string, accountId: string, label: string, categoryValue: string, categoryLabel: string, type: string, amountCents: int, timestamp: int}
  */
 final class TransactionDocument
 {
@@ -25,6 +25,7 @@ final class TransactionDocument
             'label' => $transaction->label,
             'categoryValue' => $transaction->category->value,
             'categoryLabel' => $transaction->category->label(),
+            'type' => $transaction->type()->value,
             'amountCents' => $transaction->amountCents,
             'timestamp' => $transaction->date->getTimestamp(),
         ];

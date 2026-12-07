@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Bank;
 
 use App\Enum\Type\TransactionCategory;
+use App\Enum\Type\TransactionType;
 
 /**
  * Opération bancaire de démo. Montant en centimes (négatif = débit, positif = crédit).
@@ -22,5 +23,10 @@ final readonly class Transaction
     public function isCredit(): bool
     {
         return $this->amountCents > 0;
+    }
+
+    public function type(): TransactionType
+    {
+        return $this->amountCents < 0 ? TransactionType::Debit : TransactionType::Credit;
     }
 }

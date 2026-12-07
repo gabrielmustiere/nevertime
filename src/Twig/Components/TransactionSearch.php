@@ -35,6 +35,10 @@ final class TransactionSearch
     #[LiveProp(writable: true, onUpdated: 'resetPagination')]
     public string $category = '';
 
+    /** Valeur d'un TransactionType (credit/debit), ou '' pour débit et crédit. */
+    #[LiveProp(writable: true, onUpdated: 'resetPagination')]
+    public string $type = '';
+
     #[LiveProp(writable: true)]
     public int $limit = self::PAGE_SIZE;
 
@@ -121,6 +125,7 @@ final class TransactionSearch
                 $this->accountId,
                 $this->query,
                 $this->category,
+                $this->type,
                 $this->limit,
             );
         } catch (CommunicationException|TimeOutException) {

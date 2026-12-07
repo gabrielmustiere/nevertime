@@ -28,6 +28,20 @@
                 <twig:ux:icon name="tabler:chevron-down" class="size-4"/>
             </span>
         </div>
+
+        {# Filtre débit / crédit #}
+        <div class="grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800" data-test="filter-type">
+            {% for option in [{ value: '', label: 'Tout' }, { value: 'credit', label: 'Crédit' }, { value: 'debit', label: 'Débit' }] %}
+                <label class="cursor-pointer">
+                    <input type="radio" name="type-filter" value="{{ option.value }}" data-model="type"
+                           data-test="filter-type-{{ option.value ?: 'all' }}"
+                           class="peer sr-only" {{ this.type == option.value ? 'checked' }}/>
+                    <span class="block rounded-lg py-1.5 text-center text-sm font-medium text-slate-500 transition peer-checked:bg-white peer-checked:text-[#0a2540] peer-checked:shadow-sm dark:text-slate-400 dark:peer-checked:bg-slate-700 dark:peer-checked:text-white">
+                        {{ option.label }}
+                    </span>
+                </label>
+            {% endfor %}
+        </div>
     </div>
 
     {% if this.unavailable %}

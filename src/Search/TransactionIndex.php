@@ -67,10 +67,14 @@ final readonly class TransactionIndex
     {
         $task = $this->client->index($this->indexName)->updateSettings([
             'searchableAttributes' => ['label', 'categoryLabel'],
-            'filterableAttributes' => ['accountId', 'categoryValue'],
+            'filterableAttributes' => ['accountId', 'categoryValue', 'type'],
             'sortableAttributes' => ['timestamp'],
             'displayedAttributes' => ['label', 'categoryValue', 'amountCents', 'timestamp'],
             'pagination' => ['maxTotalHits' => self::MAX_TOTAL_HITS],
+            // Tolérance aux fautes : le défaut Meilisearch (oneTypo = 5) prive de fuzzy
+            // les marques courtes (« sncf » 4 lettres → « sncv » ne matche pas). On
+            // abaisse à 4 pour les couvrir, sans descendre plus bas (bruit sur requêtes courtes).
+            'typoTolerance' => ['minWordSizeForTypos' => ['oneTypo' => 4, 'twoTypos' => 9]],
         ]);
 
         return (int) $task['taskUid'];
@@ -79,11 +83,14 @@ final readonly class TransactionIndex
     /**
      * @return array{hits: list<array<string, mixed>>, totalHits: int}
      */
-    public function search(string $accountId, string $query, string $category, int $limit): array
+    public function search(string $accountId, string $query, string $category, string $type, int $limit): array
     {
         $filters = ['accountId = ' . self::quote($accountId)];
         if ('' !== $category) {
             $filters[] = 'categoryValue = ' . self::quote($category);
+        }
+        if ('' !== $type) {
+            $filters[] = 'type = ' . self::quote($type);
         }
 
         $result = $this->client->index($this->indexName)->search(trim($query) ?: null, [

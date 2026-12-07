@@ -27,6 +27,7 @@ final class TransactionDocumentTest extends TestCase
         self::assertSame('Carrefour Market — Lyon Part-Dieu', $document['label']);
         self::assertSame('groceries', $document['categoryValue']);
         self::assertSame('Courses', $document['categoryLabel']);
+        self::assertSame('debit', $document['type']);
         self::assertSame(-3421, $document['amountCents']);
         self::assertSame($transaction->date->getTimestamp(), $document['timestamp']);
     }
