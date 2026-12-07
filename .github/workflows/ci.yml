@@ -11,7 +11,7 @@ permissions:
 
 env:
   PHP_VERSION: '8.5'
-  NODE_VERSION: '22'
+  NODE_VERSION: '26'
 
 jobs:
   lint:
@@ -90,10 +90,10 @@ jobs:
     runs-on: ubuntu-latest
     services:
       mailpit:
-        image: axllent/mailpit:latest
+        image: axllent/mailpit:v1.34.1
         ports:
-          - 1027:1025
-          - 8027:8025
+          - 1033:1025
+          - 8033:8025
         env:
           MP_SMTP_AUTH_ACCEPT_ANY: 1
           MP_SMTP_AUTH_ALLOW_INSECURE: 1
