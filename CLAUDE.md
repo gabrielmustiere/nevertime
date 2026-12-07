@@ -51,7 +51,7 @@ Transformer les tâches en objectifs vérifiables :
 - "Corriger le bug" → "Écrire un test qui le reproduit, puis le faire passer"
 - "Refactor X" → "Tests verts avant et après"
 
-Pour le multi-étapes : suivre le workflow `PLAN → ANALYZE → BUILD → TEST` (voir skill `/workflow:help`). **Ne jamais passer à la phase suivante sans validation du user.**
+Pour le multi-étapes : suivre le pipeline forge `cadrage → implem → clôture` (voir skill `/forge:help`). **Ne jamais passer à la phase suivante sans validation du user.**
 
 ## Stack
 
@@ -100,24 +100,23 @@ Request → Controller → Service/Manager → Repository → Entity → Respons
 
 ## Skills disponibles
 
-Le projet utilise la marketplace `gabrielmustiere/skills` avec deux plugins installés :
+Le projet utilise deux plugins : `forge` (marketplace `forge`) et `symfony` (marketplace `gabrielmustiere/skills`).
 
-### Plugin `workflow` — pipeline de développement
+### Plugin `forge` — pipeline de développement
 
-Cycle complet vision → backlog → feature/refacto/tech → release.
+Cycle complet décor → cadrage → implem → clôture. Artifacts dans `forge/` (vision, stack, backlog, `story/NNN-<f|r|t>-slug/`, `adr/`).
 
 | Skill                    | Usage                                                |
 |--------------------------|------------------------------------------------------|
-| `/workflow:help`         | Vue d'ensemble du pipeline                           |
-| `/workflow:vision`       | Phase 0 : cadrer la vision produit                   |
-| `/workflow:product-backlog` | Construire/maintenir le backlog                   |
-| `/workflow:feature-pitch`, `/workflow:feature-design`, `/workflow:feature` | Track feature complet |
-| `/workflow:refactor-plan`, `/workflow:refactor` | Track refacto                       |
-| `/workflow:tech-plan`, `/workflow:tech` | Track technique                              |
-| `/workflow:test-scenario` | Spécifier les scénarios de test                     |
-| `/workflow:commit`, `/workflow:release` | Sortie de livrables                          |
-| `/workflow:review`, `/workflow:report`, `/workflow:sync` | Suivi & qualité             |
-| `/workflow:import-external`, `/workflow:migrate-legacy`, `/workflow:doc-feature` | Cas particuliers |
+| `/forge:help`, `/forge:status` | Vue d'ensemble du pipeline, point de reprise   |
+| `/forge:vision`, `/forge:product-backlog`, `/forge:stack`, `/forge:agents-md` | Phase 0 : poser le décor |
+| `/forge:feature-interview`, `/forge:feature-pitch`, `/forge:feature-plan`, `/forge:feature-implem` | Track feature |
+| `/forge:refactor-plan`, `/forge:refactor-implem` | Track refacto                       |
+| `/forge:tech-plan`, `/forge:tech-implem` | Track technique                              |
+| `/forge:review`, `/forge:sync`, `/forge:commit`, `/forge:release` | Clôture & livraison  |
+| `/forge:test-scenario`   | Jouer un parcours E2E dans un vrai navigateur        |
+| `/forge:adr`, `/forge:grill`, `/forge:estimate`, `/forge:glossary` | Décisions & cadrage  |
+| `/forge:doc-feature`, `/forge:user-doc`, `/forge:rules` | Documentation             |
 
 ### Plugin `symfony` — recettes framework
 
