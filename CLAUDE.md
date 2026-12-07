@@ -71,7 +71,7 @@ symfony console make:migration            # Après modif d'une entité
 make test                                 # PHPUnit (Unit + Functional)
 make test-e2e                             # Playwright (E2E)
 make quality                              # CS-Fixer + PHPStan + build
-make ci                                   # Reproduit la CI (lint + tests unitaires)
+make ci                                   # Validation locale (lint + tests unitaires)
 ```
 
 ## Règles critiques

@@ -101,4 +101,4 @@ build: ## Build des assets (Tailwind + AssetMapper)
 
 quality: php-cs-fix phpstan build ## Lance toute la QA en mode dev (CS Fixer + PHPStan + build)
 
-ci: lint phpunit ## Lance la suite CI (lint + tests unitaires)
+ci: lint phpunit ## Validation locale (lint + tests unitaires)

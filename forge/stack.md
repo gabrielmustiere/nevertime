@@ -14,12 +14,12 @@ Template Symfony 8 **mobile-first** : un monolithe full-stack Symfony rendu en H
 | Mobile | Hotwire Native iOS 1.3.1 / Android 1.4.1 |
 | Données | SQLite + Meilisearch (recherche) |
 | Ops | Symfony CLI (local), Docker (Mailpit + Meilisearch, dev uniquement) |
-| DevOps | GitHub Actions |
+| DevOps | Aucune CI (validation locale) |
 
 ## Langages & runtimes
 
-- **PHP** `>=8.5`, épinglé `8.5` — source : `composer.json`, `.php-version`, `php.ini` (CI : `.github/workflows/ci.yml`)
-- **Node.js** `26` (CI) / `26+` requis — source : `.github/workflows/ci.yml`, `README.md`
+- **PHP** `>=8.5`, épinglé `8.5` — source : `composer.json`, `.php-version`, `php.ini`
+- **Node.js** `26+` requis — source : `README.md`
 - **Kotlin / JVM** — `sourceCompatibility`/`targetCompatibility` Java 11 — source : `android/app/build.gradle.kts`
 - **Swift** (app iOS Xcode) — source : `ios/poc-mobile.xcodeproj/project.pbxproj`
 - **TypeScript** — uniquement pour la config de tests Playwright (`playwright.config.ts`) ; pas de TypeScript applicatif (AssetMapper sert du JS natif).
@@ -68,12 +68,12 @@ App mobile-first : la WebView charge l'application Symfony ; la couche native fo
 
 ## DevOps / CI-CD
 
-- **Pipeline CI** : GitHub Actions, déclenché sur push/PR vers `main` — 3 jobs : **lint** (CS-Fixer dry-run + PHPStan), **test** (PHPUnit sur SQLite), **e2e** (Playwright/Chromium avec Mailpit en service, rapport uploadé en artefact) — source : `.github/workflows/ci.yml`
+- **Pipeline CI** : _aucune_ — choix assumé, la validation se fait en local (`make ci`, `make test-e2e`)
 - **Tests** : PHPUnit `^13.1` (Unit + Functional), Playwright `1.65` (E2E, sélecteurs `data-test`, Chromium) — source : `composer.json`, `package.json`, `playwright.config.ts`, `phpunit.dist.xml`
 - **Analyse statique / style** : PHPStan **level 9** (+ extensions doctrine, phpunit, symfony, strict-rules) ; PHP-CS-Fixer `^3.95` — source : `phpstan.dist.neon`, `.php-cs-fixer.dist.php`, `composer.json`
 - **Hooks git / automatisation deps** : _aucun_ détecté (pas de Dependabot, pas de pre-commit) ; `composer bump-after-update` activé — source : `composer.json`
-- **Déploiement** : _non renseigné_ — la CI ne déploie pas
-- **Reproduction locale de la CI** : `make ci` (lint + tests unitaires) — source : `Makefile`
+- **Déploiement** : _non renseigné_
+- **Validation locale** : `make ci` (lint + tests unitaires) — source : `Makefile`
 
 ## Monitoring / observabilité
 
@@ -99,3 +99,4 @@ App mobile-first : la WebView charge l'application Symfony ; la couche native fo
 
 - 2026-06-02 — Création — inventaire initial
 - 2026-12-07 — Mise à jour des dépendances — Symfony 8.2, Turbo 8, tailwind-bundle 1.0, AI Mate 0.15 (CLI), Meilisearch v1.59, ports dev dédiés, mobile (AGP 9.5, Hotwire 1.3/1.4)
+- 2026-12-07 — Suppression de la CI GitHub Actions — validation locale uniquement
