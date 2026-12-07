@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "net.technao.poc_mobile"
+    namespace = "net.technao.nevertime"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "net.technao.poc_mobile"
+        applicationId = "net.technao.nevertime"
         minSdk = 28
         targetSdk = 36
         versionCode = 1

@@ -1,4 +1,4 @@
-package net.technao.poc_mobile
+package net.technao.nevertime
 
 import android.app.Application
 import android.content.Context
@@ -12,7 +12,7 @@ import dev.hotwire.navigation.config.registerFragmentDestinations
  * Branche la fabrique de WebView sur [WebAuthnWebView] afin que toutes les
  * WebView de l'app activent le pont WebAuthn.
  */
-class PocMobileApplication : Application() {
+class NevertimeApplication : Application() {
     override fun onCreate() {
         super.onCreate()
 

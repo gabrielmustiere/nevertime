@@ -1,4 +1,4 @@
-package net.technao.poc_mobile
+package net.technao.nevertime
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -19,6 +19,6 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("net.technao.poc_mobile", appContext.packageName)
+        assertEquals("net.technao.nevertime", appContext.packageName)
     }
 }

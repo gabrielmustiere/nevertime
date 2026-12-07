@@ -1,4 +1,4 @@
-package net.technao.poc_mobile
+package net.technao.nevertime
 
 import android.os.Bundle
 import android.view.View
@@ -21,7 +21,7 @@ class MainActivity : HotwireActivity() {
     override fun navigatorConfigurations() = listOf(
         NavigatorConfiguration(
             name = "main",
-            startLocation = "https://symfony-native.wip",
+            startLocation = "https://nevertime.wip",
             navigatorHostId = R.id.main_nav_host
         )
     )

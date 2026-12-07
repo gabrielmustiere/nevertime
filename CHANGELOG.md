@@ -173,8 +173,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Frontend Tailwind CSS avec Symfony UX (Stimulus, AssetMapper).
 - Automatisation via Symfony CLI (watch Tailwind, services Docker).
 
-[Unreleased]: https://github.com/gabrielmustiere/symfony-native/compare/v1.7.0...HEAD
-[1.7.0]: https://github.com/gabrielmustiere/symfony-native/releases/tag/v1.7.0
+[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/gabrielmustiere/nevertime/releases/tag/v1.7.0
 [1.6.0]: https://github.com/gabrielmustiere/symfony-template/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/gabrielmustiere/symfony-template/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/gabrielmustiere/symfony-template/compare/v1.4.0...v1.5.0

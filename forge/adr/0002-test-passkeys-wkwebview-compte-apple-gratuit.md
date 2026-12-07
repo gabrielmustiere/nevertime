@@ -7,7 +7,7 @@
 
 ## Contexte
 
-Le projet `symfony-native` est packagé en app iOS via **Hotwire Native** (`ios/poc-mobile`, `rootURL = https://symfony-native.wip`). On veut vérifier que **WebAuthn / passkeys** fonctionne **à l'intérieur du WKWebView** de l'app native, et pas seulement dans un navigateur de bureau — c'est l'enjeu du POC.
+Le projet `nevertime` est packagé en app iOS via **Hotwire Native** (`ios/nevertime`, `rootURL = https://nevertime.wip`). On veut vérifier que **WebAuthn / passkeys** fonctionne **à l'intérieur du WKWebView** de l'app native, et pas seulement dans un navigateur de bureau — c'est l'enjeu du POC.
 
 Or les passkeys dans un WKWebView exigent que l'app hôte porte l'entitlement **Associated Domains** (`webcredentials:<domaine>`) **et** qu'un fichier `apple-app-site-association` (AASA) soit servi sur le domaine. Deux contraintes bloquantes se sont révélées :
 
@@ -90,24 +90,24 @@ Point notable : parmi les étapes de C, **le correctif `security.yaml` (AASA ren
 Refaire le test passkey dans le Simulateur, à partir d'un état propre.
 
 **Côté Symfony**
-1. Route AASA publique : `src/Controller/WellKnownController.php` sert `GET /.well-known/apple-app-site-association` → `{"webcredentials":{"apps":["2S4J753898.net.technao.poc-mobile"]}}` (en `application/json`).
+1. Route AASA publique : `src/Controller/WellKnownController.php` sert `GET /.well-known/apple-app-site-association` → `{"webcredentials":{"apps":["2S4J753898.net.technao.nevertime"]}}` (en `application/json`).
 2. `config/packages/security.yaml` — règle **avant** `^/` :
    ```yaml
    - { path: '^/\.well-known/apple-app-site-association$', roles: PUBLIC_ACCESS }
    ```
    Vérifier (doit renvoyer 200/JSON, **sans** redirection vers `/login`) :
    ```bash
-   curl -sS -k -x http://127.0.0.1:7080 https://symfony-native.wip/.well-known/apple-app-site-association
+   curl -sS -k -x http://127.0.0.1:7080 https://nevertime.wip/.well-known/apple-app-site-association
    ```
 
-**Côté Xcode (`ios/poc-mobile`)**
-3. Fichier `ios/poc-mobile/poc-mobile.entitlements` :
+**Côté Xcode (`ios/nevertime`)**
+3. Fichier `ios/nevertime/nevertime.entitlements` :
    ```xml
    <key>com.apple.developer.associated-domains</key>
-   <array><string>webcredentials:symfony-native.wip?mode=developer</string></array>
+   <array><string>webcredentials:nevertime.wip?mode=developer</string></array>
    ```
    Le `?mode=developer` force la récupération directe de l'AASA (le CDN Apple ne voit pas `.wip`).
-4. Build Settings → `Code Signing Entitlements` = `poc-mobile/poc-mobile.entitlements`.
+4. Build Settings → `Code Signing Entitlements` = `nevertime/nevertime.entitlements`.
 5. Signing & Capabilities → **décocher** *Automatically manage signing* (Team/Profile/Cert = None). Ignorer l'avertissement « requires a provisioning profile » qui concerne le *device*, pas le Simulateur.
 6. Cible = un **simulateur iPhone** (jamais un device physique). Clean Build Folder + Build & Run.
 
@@ -122,11 +122,11 @@ Refaire le test passkey dans le Simulateur, à partir d'un état propre.
 **Vérifications de diagnostic**
 - Entitlement bien embarqué :
   ```bash
-  codesign -d --entitlements :- "$(xcrun simctl get_app_container booted net.technao.poc-mobile)" | grep associated
+  codesign -d --entitlements :- "$(xcrun simctl get_app_container booted net.technao.nevertime)" | grep associated
   ```
 - Validation du domaine par `swcd` (chercher l'échec `Code=104` / contenu inattendu si l'AASA n'est pas servie correctement) :
   ```bash
-  xcrun simctl spawn booted log show --last 3m --predicate 'process == "swcd"' | grep symfony-native
+  xcrun simctl spawn booted log show --last 3m --predicate 'process == "swcd"' | grep nevertime
   ```
 
 **Symptômes & causes rencontrés**
@@ -139,4 +139,4 @@ Refaire le test passkey dans le Simulateur, à partir d'un état propre.
 - Mémoire projet : `ios-native-app-coordinates` (coordonnées app, prérequis WebAuthn).
 - Apple — *Supporting associated domains* : https://developer.apple.com/documentation/xcode/supporting-associated-domains
 - Apple — *Configuring an associated domain* : https://developer.apple.com/documentation/xcode/configuring-an-associated-domain
-- Code : `src/Controller/WellKnownController.php`, `config/packages/security.yaml`, `assets/controllers/webauthn_controller.js`, `templates/page/webauthn.html.twig`, `ios/poc-mobile/poc-mobile.entitlements`.
+- Code : `src/Controller/WellKnownController.php`, `config/packages/security.yaml`, `assets/controllers/webauthn_controller.js`, `templates/page/webauthn.html.twig`, `ios/nevertime/nevertime.entitlements`.

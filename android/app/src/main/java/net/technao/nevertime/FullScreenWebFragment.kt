@@ -1,4 +1,4 @@
-package net.technao.poc_mobile
+package net.technao.nevertime
 
 import android.os.Bundle
 import android.view.View

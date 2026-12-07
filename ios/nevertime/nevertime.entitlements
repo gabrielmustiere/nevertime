@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>webcredentials:symfony-native.wip?mode=developer</string>
+		<string>webcredentials:nevertime.wip?mode=developer</string>
 	</array>
 </dict>
 </plist>

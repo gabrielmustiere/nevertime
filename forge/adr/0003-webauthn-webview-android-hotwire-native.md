@@ -7,7 +7,7 @@
 
 ## Contexte
 
-Le projet `symfony-native` est aussi packagé en app **Android** via **Hotwire Native** (`android/`, `startLocation = https://symfony-native.wip`). Après avoir validé WebAuthn dans le WKWebView iOS (cf. [ADR-0002](0002-test-passkeys-wkwebview-compte-apple-gratuit.md)), on veut la **parité Android** : prouver que l'invite passkey système s'ouvre **depuis la page web embarquée** (`/webauthn`), sans casser iOS ni le web.
+Le projet `nevertime` est aussi packagé en app **Android** via **Hotwire Native** (`android/`, `startLocation = https://nevertime.wip`). Après avoir validé WebAuthn dans le WKWebView iOS (cf. [ADR-0002](0002-test-passkeys-wkwebview-compte-apple-gratuit.md)), on veut la **parité Android** : prouver que l'invite passkey système s'ouvre **depuis la page web embarquée** (`/webauthn`), sans casser iOS ni le web.
 
 Le point dur est que **la WebView Android n'est pas le WKWebView iOS**. Là où iOS expose nativement les passkeys (entitlement Associated Domains + AASA), la `WebView` Android **n'expose pas `PublicKeyCredential` par défaut** : le JS `webauthn_controller.js` afficherait simplement « Indisponible » sans tenter d'invite. Il faut activer explicitement le pont **`androidx.webkit` → Credential Manager** côté app, et déclarer l'association app ↔ domaine via un fichier **Digital Asset Links** (`assetlinks.json`) — l'équivalent Android de l'AASA.
 
@@ -85,7 +85,7 @@ Refaire le test passkey dans la WebView Android, à partir d'un état propre.
 1. Route Digital Asset Links : `src/Controller/WellKnownController.php` sert `GET /.well-known/assetlinks.json` →
    ```json
    [{"relation":["delegate_permission/common.get_login_creds"],
-     "target":{"namespace":"android_app","package_name":"net.technao.poc_mobile",
+     "target":{"namespace":"android_app","package_name":"net.technao.nevertime",
        "sha256_cert_fingerprints":["FE:73:...:6A"]}}]
    ```
 2. `config/packages/security.yaml` — règle **avant** `^/` :
@@ -94,7 +94,7 @@ Refaire le test passkey dans la WebView Android, à partir d'un état propre.
    ```
    Vérifier (doit renvoyer 200/JSON, **sans** redirection vers `/login`) :
    ```bash
-   curl -sS -k -x http://127.0.0.1:7080 https://symfony-native.wip/.well-known/assetlinks.json
+   curl -sS -k -x http://127.0.0.1:7080 https://nevertime.wip/.well-known/assetlinks.json
    ```
 
 **Empreinte de signature**
@@ -112,11 +112,11 @@ Refaire le test passkey dans la WebView Android, à partir d'un état propre.
            settings, WebSettingsCompat.WEB_AUTHENTICATION_SUPPORT_FOR_APP)
    }
    ```
-6. `PocMobileApplication` (classe `Application`) enregistre la fabrique :
+6. `NevertimeApplication` (classe `Application`) enregistre la fabrique :
    ```kotlin
    Hotwire.config.makeCustomWebView = { context -> WebAuthnWebView(context, null) }
    ```
-   Déclarée dans `AndroidManifest.xml` via `android:name=".PocMobileApplication"`.
+   Déclarée dans `AndroidManifest.xml` via `android:name=".NevertimeApplication"`.
 7. Build & run : `./gradlew installDebug` (ou Run depuis Android Studio).
 
 **Côté émulateur**
@@ -138,4 +138,4 @@ Refaire le test passkey dans la WebView Android, à partir d'un état propre.
 - Android — *Authenticate users with WebView* : https://developer.android.com/identity/sign-in/credential-manager-webview
 - AndroidX WebKit — `WebSettingsCompat` : https://developer.android.com/reference/androidx/webkit/WebSettingsCompat
 - Hotwire Native Android — *Configuration* : https://native.hotwired.dev/android/configuration
-- Code : `src/Controller/WellKnownController.php`, `config/packages/security.yaml`, `assets/controllers/webauthn_controller.js`, `android/app/src/main/java/net/technao/poc_mobile/{WebAuthnWebView,PocMobileApplication}.kt`, `android/app/src/main/AndroidManifest.xml`.
+- Code : `src/Controller/WellKnownController.php`, `config/packages/security.yaml`, `assets/controllers/webauthn_controller.js`, `android/app/src/main/java/net/technao/nevertime/{WebAuthnWebView,NevertimeApplication}.kt`, `android/app/src/main/AndroidManifest.xml`.

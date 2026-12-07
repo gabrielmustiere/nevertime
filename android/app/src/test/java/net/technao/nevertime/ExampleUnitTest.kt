@@ -1,4 +1,4 @@
-package net.technao.poc_mobile
+package net.technao.nevertime
 
 import org.junit.Test
 

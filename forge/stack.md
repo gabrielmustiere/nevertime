@@ -1,4 +1,4 @@
-# Stack technique — symfony-native
+# Stack technique — nevertime
 
 > Dernière mise à jour : 2026-12-07 — cartographie factuelle de la stack. Chaque entrée est prouvée par un fichier du dépôt (source entre parenthèses) ou marquée _non renseigné_.
 
@@ -21,7 +21,7 @@ Template Symfony 8 **mobile-first** : un monolithe full-stack Symfony rendu en H
 - **PHP** `>=8.5`, épinglé `8.5` — source : `composer.json`, `.php-version`, `php.ini`
 - **Node.js** `26+` requis — source : `README.md`
 - **Kotlin / JVM** — `sourceCompatibility`/`targetCompatibility` Java 11 — source : `android/app/build.gradle.kts`
-- **Swift** (app iOS Xcode) — source : `ios/poc-mobile.xcodeproj/project.pbxproj`
+- **Swift** (app iOS Xcode) — source : `ios/nevertime.xcodeproj/project.pbxproj`
 - **TypeScript** — uniquement pour la config de tests Playwright (`playwright.config.ts`) ; pas de TypeScript applicatif (AssetMapper sert du JS natif).
 
 ## Backend
@@ -45,9 +45,9 @@ Template Symfony 8 **mobile-first** : un monolithe full-stack Symfony rendu en H
 
 App mobile-first : la WebView charge l'application Symfony ; la couche native fournit navigation, splash screen et passkeys.
 
-- **iOS** : app Xcode `poc-mobile`, bundle `$(PRODUCT_BUNDLE_IDENTIFIER)`, Hotwire Native iOS `1.3.1` (SPM) — source : `ios/poc-mobile.xcodeproj/.../Package.resolved`, `ios/Info.plist`
-- **Android** : app Gradle/Kotlin `net.technao.poc_mobile`, minSdk 28 / targetSdk 36 / compileSdk 37, Hotwire Android (`dev.hotwire:core` + `navigation-fragments`) `1.4.1`, AGP `9.5.3`, Gradle `9.9.3`, `androidx.webkit` `1.18.0` — source : `android/app/build.gradle.kts`, `android/gradle/libs.versions.toml`
-- **WebAuthn / passkeys** : Associated Domains `webcredentials:symfony-native.wip?mode=developer` (iOS), WebAuthn activé dans la WebView Android — source : `ios/poc-mobile/poc-mobile.entitlements`, historique git récent. Études de fiabilité et arbitrage bridge natif dans `forge/webauthn-*.md`.
+- **iOS** : app Xcode `nevertime`, bundle `$(PRODUCT_BUNDLE_IDENTIFIER)`, Hotwire Native iOS `1.3.1` (SPM) — source : `ios/nevertime.xcodeproj/.../Package.resolved`, `ios/Info.plist`
+- **Android** : app Gradle/Kotlin `net.technao.nevertime`, minSdk 28 / targetSdk 36 / compileSdk 37, Hotwire Android (`dev.hotwire:core` + `navigation-fragments`) `1.4.1`, AGP `9.5.3`, Gradle `9.9.3`, `androidx.webkit` `1.18.0` — source : `android/app/build.gradle.kts`, `android/gradle/libs.versions.toml`
+- **WebAuthn / passkeys** : Associated Domains `webcredentials:nevertime.wip?mode=developer` (iOS), WebAuthn activé dans la WebView Android — source : `ios/nevertime/nevertime.entitlements`, historique git récent. Études de fiabilité et arbitrage bridge natif dans `forge/webauthn-*.md`.
 - **Distribution** : _non renseigné_ — PoC en exécution locale uniquement (simulateur / device dev), pas de pipeline TestFlight ni Play Store (déclaratif utilisateur)
 
 ## Données & stockage
@@ -59,7 +59,7 @@ App mobile-first : la WebView charge l'application Symfony ; la couche native fo
 
 ## Ops / Infrastructure
 
-- **Serveur local** : Symfony CLI (proxy HTTPS `symfony-native.wip`) + workers gérés (`messenger:consume async`, `tailwind:build --watch`, `docker compose`) — source : `.symfony.local.yaml`
+- **Serveur local** : Symfony CLI (proxy HTTPS `nevertime.wip`) + workers gérés (`messenger:consume async`, `tailwind:build --watch`, `docker compose`) — source : `.symfony.local.yaml`
 - **Conteneurisation** : Docker **en dev uniquement** — Mailpit `v1.34.1` (SMTP `127.0.0.1:1033`, UI `127.0.0.1:8033`) et Meilisearch `v1.59` (`127.0.0.1:7703`, `MEILI_UPGRADE_DB` pour migrer un volume existant) — pas de Dockerfile applicatif — source : `compose.yaml`
 - **Hébergement de production** : _non renseigné_ — template, cible non définie (déclaratif utilisateur)
 - **CDN / reverse proxy** : _non renseigné_
@@ -92,7 +92,7 @@ App mobile-first : la WebView charge l'application Symfony ; la couche native fo
 - **Versions Symfony figées à `8.2.*`** : tout le socle Symfony est verrouillé sur la branche 8.2 (`extra.symfony.require`, `conflict: symfony/symfony`) — montées de version à piloter globalement — source : `composer.json`
 - **PHP épinglé `8.5`** : version récente, à surveiller pour la compatibilité des dépendances — source : `.php-version`, `composer.json`
 - **SQLite par conception** : adapté au template/dev ; un passage en production multi-process nécessitera un arbitrage SGBD (`/tech-plan` ou `/adr`) — source : `.env`
-- **Mobile en PoC** : apps `poc-mobile` non packagées pour distribution ; bundle Android `net.technao.poc_mobile` à figer avant publication.
+- **Mobile en PoC** : apps `nevertime` non packagées pour distribution ; bundle Android `net.technao.nevertime` à figer avant publication.
 - **Dépendances AI Mate en `^0.15`** : libs `symfony/ai-*` en versions pré-stables (`require-dev`) — source : `composer.json`
 
 ## Changelog

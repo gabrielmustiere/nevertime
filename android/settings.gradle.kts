@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "poc-mobile"
+rootProject.name = "nevertime"
 include(":app")

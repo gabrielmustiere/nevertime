@@ -16,9 +16,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "C09F326C2FCA338F005FF237"
-               BuildableName = "poc-mobile.app"
-               BlueprintName = "poc-mobile"
-               ReferencedContainer = "container:poc-mobile.xcodeproj">
+               BuildableName = "nevertime.app"
+               BlueprintName = "nevertime"
+               ReferencedContainer = "container:nevertime.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -46,9 +46,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "C09F326C2FCA338F005FF237"
-            BuildableName = "poc-mobile.app"
-            BlueprintName = "poc-mobile"
-            ReferencedContainer = "container:poc-mobile.xcodeproj">
+            BuildableName = "nevertime.app"
+            BlueprintName = "nevertime"
+            ReferencedContainer = "container:nevertime.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -63,9 +63,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "C09F326C2FCA338F005FF237"
-            BuildableName = "poc-mobile.app"
-            BlueprintName = "poc-mobile"
-            ReferencedContainer = "container:poc-mobile.xcodeproj">
+            BuildableName = "nevertime.app"
+            BlueprintName = "nevertime"
+            ReferencedContainer = "container:nevertime.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

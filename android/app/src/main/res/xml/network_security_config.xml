@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
     <domain-config>
-        <domain includeSubdomains="true">symfony-native.wip</domain>
+        <domain includeSubdomains="true">nevertime.wip</domain>
         <trust-anchors>
             <certificates src="system" />
             <certificates src="user" />

@@ -46,10 +46,10 @@ export default class extends Controller {
 
         const options = {
             challenge: this.randomBytes(32),
-            rp: { name: 'Symfony Native Demo', id: window.location.hostname },
+            rp: { name: 'Nevertime Demo', id: window.location.hostname },
             user: {
                 id: this.randomBytes(16),
-                name: 'demo@symfony-native.test',
+                name: 'demo@nevertime.test',
                 displayName: 'Utilisateur démo',
             },
             pubKeyCredParams: [

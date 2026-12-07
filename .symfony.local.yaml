@@ -1,6 +1,6 @@
 proxy:
     domains:
-        - symfony-native
+        - nevertime
 
 workers:
     docker_compose: ~

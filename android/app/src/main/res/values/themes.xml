@@ -1,16 +1,16 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.Pocmobile" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.Nevertime" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
-    <style name="Theme.Pocmobile" parent="Base.Theme.Pocmobile" />
+    <style name="Theme.Nevertime" parent="Base.Theme.Nevertime" />
 
     <!-- Splash screen affiche au lancement (API SplashScreen, retrocompatible). -->
-    <style name="Theme.Pocmobile.Starting" parent="Theme.SplashScreen">
+    <style name="Theme.Nevertime.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
-        <item name="postSplashScreenTheme">@style/Theme.Pocmobile</item>
+        <item name="postSplashScreenTheme">@style/Theme.Nevertime</item>
     </style>
 </resources>

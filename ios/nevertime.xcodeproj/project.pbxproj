@@ -11,13 +11,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		C09F326D2FCA338F005FF237 /* poc-mobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "poc-mobile.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C09F326D2FCA338F005FF237 /* nevertime.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "nevertime.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		C09F326F2FCA338F005FF237 /* poc-mobile */ = {
+		C09F326F2FCA338F005FF237 /* nevertime */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "poc-mobile";
+			path = "nevertime";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -37,7 +37,7 @@
 		C09F32642FCA338F005FF237 = {
 			isa = PBXGroup;
 			children = (
-				C09F326F2FCA338F005FF237 /* poc-mobile */,
+				C09F326F2FCA338F005FF237 /* nevertime */,
 				C09F326E2FCA338F005FF237 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -45,7 +45,7 @@
 		C09F326E2FCA338F005FF237 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C09F326D2FCA338F005FF237 /* poc-mobile.app */,
+				C09F326D2FCA338F005FF237 /* nevertime.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -53,9 +53,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		C09F326C2FCA338F005FF237 /* poc-mobile */ = {
+		C09F326C2FCA338F005FF237 /* nevertime */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C09F32782FCA3391005FF237 /* Build configuration list for PBXNativeTarget "poc-mobile" */;
+			buildConfigurationList = C09F32782FCA3391005FF237 /* Build configuration list for PBXNativeTarget "nevertime" */;
 			buildPhases = (
 				C09F32692FCA338F005FF237 /* Sources */,
 				C09F326A2FCA338F005FF237 /* Frameworks */,
@@ -66,14 +66,14 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				C09F326F2FCA338F005FF237 /* poc-mobile */,
+				C09F326F2FCA338F005FF237 /* nevertime */,
 			);
-			name = "poc-mobile";
+			name = "nevertime";
 			packageProductDependencies = (
 				C09F327C2FCA33D0005FF237 /* HotwireNative */,
 			);
-			productName = "poc-mobile";
-			productReference = C09F326D2FCA338F005FF237 /* poc-mobile.app */;
+			productName = "nevertime";
+			productReference = C09F326D2FCA338F005FF237 /* nevertime.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -91,7 +91,7 @@
 					};
 				};
 			};
-			buildConfigurationList = C09F32682FCA338F005FF237 /* Build configuration list for PBXProject "poc-mobile" */;
+			buildConfigurationList = C09F32682FCA338F005FF237 /* Build configuration list for PBXProject "nevertime" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -108,7 +108,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				C09F326C2FCA338F005FF237 /* poc-mobile */,
+				C09F326C2FCA338F005FF237 /* nevertime */,
 			);
 		};
 /* End PBXProject section */
@@ -260,7 +260,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "poc-mobile/poc-mobile.entitlements";
+				CODE_SIGN_ENTITLEMENTS = "nevertime/nevertime.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 2S4J753898;
@@ -276,7 +276,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "net.technao.poc-mobile";
+				PRODUCT_BUNDLE_IDENTIFIER = "net.technao.nevertime";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -293,7 +293,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "poc-mobile/poc-mobile.entitlements";
+				CODE_SIGN_ENTITLEMENTS = "nevertime/nevertime.entitlements";
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -309,7 +309,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "net.technao.poc-mobile";
+				PRODUCT_BUNDLE_IDENTIFIER = "net.technao.nevertime";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -325,7 +325,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		C09F32682FCA338F005FF237 /* Build configuration list for PBXProject "poc-mobile" */ = {
+		C09F32682FCA338F005FF237 /* Build configuration list for PBXProject "nevertime" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				C09F32762FCA3391005FF237 /* Debug */,
@@ -334,7 +334,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C09F32782FCA3391005FF237 /* Build configuration list for PBXNativeTarget "poc-mobile" */ = {
+		C09F32782FCA3391005FF237 /* Build configuration list for PBXNativeTarget "nevertime" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				C09F32792FCA3391005FF237 /* Debug */,
