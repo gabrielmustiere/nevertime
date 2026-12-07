@@ -64,7 +64,7 @@
 
     {# Déconnexion #}
     <section class="px-5 pt-4">
-        <a href="{{ path('app_logout') }}"
+        <a href="{{ path('app_logout') }}" data-turbo-prefetch="false" data-test="logout"
            class="flex items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3.5 text-sm font-semibold text-rose-600 shadow-sm ring-1 ring-slate-100 dark:bg-slate-900 dark:ring-slate-800">
             <twig:ux:icon name="tabler:logout" class="size-5"/>
             Se déconnecter

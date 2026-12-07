@@ -86,7 +86,7 @@
                     </ul>
                     <ul class="py-1">
                         <li>
-                            <a href="{{ path('app_logout') }}"
+                            <a href="{{ path('app_logout') }}" data-turbo-prefetch="false" data-test="logout"
                                class="flex items-center gap-2 py-2 px-4 text-sm text-rose-700 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-900/30">
                                 <twig:ux:icon name="tabler:logout" class="w-4 h-4"/> Déconnexion
                             </a>
@@ -133,7 +133,7 @@
                 </a>
             </li>
             <li>
-                <a href="{{ path('app_test_email') }}" data-nav-link
+                <a href="{{ path('app_test_email') }}" data-turbo-prefetch="false" data-nav-link
                    class="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group">
                     <twig:ux:icon name="tabler:mail" class="w-6 h-6 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"/>
                     <span class="ml-3">Tester l'email</span>
