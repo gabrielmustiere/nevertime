@@ -7,6 +7,18 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-07 — Renommage du projet en Nevertime
+
+### ✨ Fonctionnel
+- **Nouveau nom** — le projet s'appelle désormais Nevertime. Le site local passe sur `nevertime.wip`, et la page de démo des passkeys s'appelle « Nevertime Demo ».
+- **Apps mobiles** — les apps Android et iOS portent l'identifiant `net.technao.nevertime`. Il faut les réinstaller et recréer les passkeys.
+
+### 🔧 Technique
+- **Dépôt GitHub** renommé en `nevertime`, avec les liens du CHANGELOG mis à jour.
+- **Projets Android et iOS** renommés (package, application, thèmes, projet Xcode, scheme, entitlements).
+- **Routes `.well-known`** alignées sur les nouveaux identifiants des apps.
+- **Documentation** (stack, vision, ADR 0002 et 0003) mise à jour.
+
 ## [1.7.0] - 2026-12-07 — Démo bancaire, recherche & clients mobiles
 
 ### ✨ Fonctionnel
@@ -173,7 +185,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Frontend Tailwind CSS avec Symfony UX (Stimulus, AssetMapper).
 - Automatisation via Symfony CLI (watch Tailwind, services Docker).
 
-[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.7.1...HEAD
+[1.7.1]: https://github.com/gabrielmustiere/nevertime/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/gabrielmustiere/nevertime/releases/tag/v1.7.0
 [1.6.0]: https://github.com/gabrielmustiere/symfony-template/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/gabrielmustiere/symfony-template/compare/v1.5.0...v1.5.1
