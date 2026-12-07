@@ -3,7 +3,7 @@
 > Date : 2026-06-02
 > Stack : symfony
 > Périmètre : working tree + index (9 nouveaux fichiers, ~6 fichiers modifiés hors `composer.lock`, ~640 lignes)
-> Référence d'intention : aucune (review standalone — pas de story `docs/story/` associée)
+> Référence d'intention : aucune (review standalone — pas de story `forge/story/` associée)
 
 ## Bloquants
 

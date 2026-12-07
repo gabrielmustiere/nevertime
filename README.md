@@ -92,7 +92,7 @@ Les rapports Playwright sont uploadés en artefact en cas d'échec.
 
 Le template embarque le design system **"Paper"** — tokens (couleurs, typographies Roboto/Montserrat/PT Mono, radius, spacing) documentés dans [`DESIGN.md`](DESIGN.md), variables `@theme` exposées dans `assets/styles/app.css`.
 
-Stack front retenue (voir [`docs/adr/0001-stack-front-paper-flowbite-ux-toolkit.md`](docs/adr/0001-stack-front-paper-flowbite-ux-toolkit.md)) :
+Stack front retenue (voir [`forge/adr/0001-stack-front-paper-flowbite-ux-toolkit.md`](forge/adr/0001-stack-front-paper-flowbite-ux-toolkit.md)) :
 
 - **Tailwind CSS 4** comme moteur utilitaire.
 - **Flowbite 4** pour les composants interactifs (drawer sidebar, toasts flash, datepicker).

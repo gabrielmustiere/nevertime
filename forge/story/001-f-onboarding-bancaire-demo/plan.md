@@ -1,6 +1,6 @@
 # Plan technique — Démo d'onboarding bancaire (step form vitrine)
 
-> Pitch : `docs/story/001-f-onboarding-bancaire-demo/pitch.md`
+> Pitch : `forge/story/001-f-onboarding-bancaire-demo/pitch.md`
 > Stack : symfony
 
 ## Approche retenue

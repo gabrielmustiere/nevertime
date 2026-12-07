@@ -10,7 +10,7 @@ use App\Enum\Type\TransactionCategory;
  * Source de données 100 % factice pour la démo commerciale « Nevertime Solutions ».
  *
  * Aucune persistance, aucune logique bancaire réelle : uniquement des données
- * crédibles servant l'effet de démonstration (cf. docs/vision.md).
+ * crédibles servant l'effet de démonstration (cf. forge/vision.md).
  */
 final class DemoBankProvider
 {

@@ -4,7 +4,7 @@
 
 ## Contexte
 
-Le projet est un asset de démo commercial : une fausse app bancaire iOS (Hotwire Native) qui doit déclencher la réaction « attends, c'est une vraie app ?! » chez un décideur non-technique (cf. `docs/vision.md`). Les écrans cœur visés par la vision sont consultatifs (accueil comptes, détail d'opérations, profil).
+Le projet est un asset de démo commercial : une fausse app bancaire iOS (Hotwire Native) qui doit déclencher la réaction « attends, c'est une vraie app ?! » chez un décideur non-technique (cf. `forge/vision.md`). Les écrans cœur visés par la vision sont consultatifs (accueil comptes, détail d'opérations, profil).
 
 Il manque un moment **interactif** capable de montrer la fluidité d'un parcours saisi à la main — et accessoirement de prouver, à un interlocuteur technique, que la stack moderne (LiveComponents, Symfony UX, Form, Stimulus, step form) permet de produire quelque chose de « sexy » sans bundler ni SPA. Un onboarding est le terrain idéal : multi-étapes, validation temps réel, upload, animations. Sans lui, la démo reste une succession d'écrans à faire défiler, jamais à manipuler.
 
@@ -16,7 +16,7 @@ C'est un **asset distinct** de la démo prospect cœur : il vit en parallèle, p
 - **Audience servie** : sert le prospect non-technique (crédibilité bancaire) **et** ouvre explicitement une audience secondaire jusque-là « hors cible » dans la vision — l'interlocuteur technique, à qui l'on prouve la puissance de la stack.
 - **Principes respectés** : « Façade assumée » (données 100 % bidon, zéro persistance), « Tient debout seule » (vitrine autonome en boucle), « Personnalité sobre et rassurante ».
 - **Principes tendus** : le principe n°1 « le polish bancaire prime sur la prouesse technique » est mis sous tension par l'intention de showcase technique. Arbitrage assumé : la prouesse technique est un **bonus** pour l'audience secondaire, jamais au détriment du polish bancaire (exigence : chaque écran doit aussi sonner vrai).
-- **Anti-objectif tendu** : la vision liste « pas d'inscription ». L'onboarding est un flux d'inscription *de façade* — pas une vraie création de compte. **À tracer** : amender `docs/vision.md` (ajout d'audience secondaire + nuance sur l'anti-objectif). Ce n'est **pas un pivot** : la démo bancaire cœur reste la boussole.
+- **Anti-objectif tendu** : la vision liste « pas d'inscription ». L'onboarding est un flux d'inscription *de façade* — pas une vraie création de compte. **À tracer** : amender `forge/vision.md` (ajout d'audience secondaire + nuance sur l'anti-objectif). Ce n'est **pas un pivot** : la démo bancaire cœur reste la boussole.
 - **Impact North Star** : renforce le « c'est une vraie banque ?! » par un parcours manipulable ; ajoute un « et en plus c'est propre » pour l'œil technique.
 
 ## Utilisateurs concernés
@@ -93,7 +93,7 @@ Pas de rôles applicatifs (asset sans authentification ni multi-utilisateurs).
 - Bouton « remplir un exemple » : action Live qui injecte un jeu de données plausibles.
 - Données de façade (offres, libellés) : fixtures/constantes crédibles côté serveur, sans toucher au domaine `Bank/`.
 - Vérifier le rendu dans la WebView Hotwire Native iOS (zones tactiles, clavier, scroll).
-- Amender `docs/vision.md` (audience secondaire + nuance anti-objectif) — tâche de doc, hors implémentation de la feature.
+- Amender `forge/vision.md` (audience secondaire + nuance anti-objectif) — tâche de doc, hors implémentation de la feature.
 
 ## Questions ouvertes
 

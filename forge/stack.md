@@ -39,7 +39,7 @@ Template Symfony 8 **mobile-first** : un monolithe full-stack Symfony rendu en H
 - **UI kit** : Flowbite `4.0.2` (drawer, toasts, datepicker) + Symfony UX Toolkit + `tales-from-a-dev/twig-tailwind-extra` (variants `html_cva`, `tailwind_merge`) — source : `package.json`, `importmap.php`, `composer.json`
 - **JS interactif** : Symfony UX — Stimulus `3.2.2`, Turbo `7.3.0`, Live Component, Icons, ux-native — source : `importmap.php`, `composer.json`
 - **Bridge natif** : `@hotwired/hotwire-native-bridge` `1.2.2` (communication WebView ↔ couche native) — source : `importmap.php`
-- **Design system** : « Paper » — tokens (couleurs, typographies Roboto/Montserrat/PT Mono) dans `assets/styles/app.css` — source : `DESIGN.md`, `docs/adr/0001-stack-front-paper-flowbite-ux-toolkit.md`
+- **Design system** : « Paper » — tokens (couleurs, typographies Roboto/Montserrat/PT Mono) dans `assets/styles/app.css` — source : `DESIGN.md`, `forge/adr/0001-stack-front-paper-flowbite-ux-toolkit.md`
 
 ## Mobile (Hotwire Native)
 
@@ -47,7 +47,7 @@ App mobile-first : la WebView charge l'application Symfony ; la couche native fo
 
 - **iOS** : app Xcode `poc-mobile`, bundle `$(PRODUCT_BUNDLE_IDENTIFIER)`, Hotwire Native iOS `1.2.2` (SPM) — source : `ios/poc-mobile.xcodeproj/.../Package.resolved`, `ios/Info.plist`
 - **Android** : app Gradle/Kotlin `net.technao.poc_mobile`, minSdk 28 / targetSdk 36 / compileSdk 36, Hotwire Android (`dev.hotwire:core` + `navigation-fragments`) `1.2.8`, AGP `9.2.1`, `androidx.webkit` `1.14.0` — source : `android/app/build.gradle.kts`, `android/gradle/libs.versions.toml`
-- **WebAuthn / passkeys** : Associated Domains `webcredentials:symfony-native.wip?mode=developer` (iOS), WebAuthn activé dans la WebView Android — source : `ios/poc-mobile/poc-mobile.entitlements`, historique git récent. Études de fiabilité et arbitrage bridge natif dans `docs/webauthn-*.md`.
+- **WebAuthn / passkeys** : Associated Domains `webcredentials:symfony-native.wip?mode=developer` (iOS), WebAuthn activé dans la WebView Android — source : `ios/poc-mobile/poc-mobile.entitlements`, historique git récent. Études de fiabilité et arbitrage bridge natif dans `forge/webauthn-*.md`.
 - **Distribution** : _non renseigné_ — PoC en exécution locale uniquement (simulateur / device dev), pas de pipeline TestFlight ni Play Store (déclaratif utilisateur)
 
 ## Données & stockage
