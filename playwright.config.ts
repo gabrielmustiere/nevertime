@@ -11,6 +11,9 @@ export default defineConfig({
     baseURL: process.env.PLAYWRIGHT_BASE_URL ?? 'https://template.wip',
     trace: 'on-first-retry',
     ignoreHTTPSErrors: true,
+    // Désactive les View Transitions de Turbo (cf. assets/turbo.js) : pendant
+    // une transition, les clics sont absorbés par la surcouche du navigateur.
+    contextOptions: { reducedMotion: 'reduce' },
   },
   projects: [
     {

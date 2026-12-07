@@ -14,9 +14,11 @@ document.addEventListener('turbo:load', () => {
 // navigateur. Turbo Drive remplace le <main> ; on met le rendu en pause pour
 // l'envelopper dans document.startViewTransition(), qui anime old → new. Topbar
 // et sidebar étant `data-turbo-permanent`, seul le contenu transitionne.
-// Dégrade sans animation si l'API est absente (ex. WKWebView iOS < 18).
+// Dégrade sans animation si l'API est absente (ex. WKWebView iOS < 18) ou si
+// l'utilisateur préfère réduire les animations : même sans animation, une
+// transition dure quelques frames pendant lesquelles les clics sont absorbés.
 document.addEventListener('turbo:before-render', (event) => {
-    if (!document.startViewTransition) {
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
     }
 
