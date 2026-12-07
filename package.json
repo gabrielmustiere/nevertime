@@ -1,11 +1,11 @@
 {
   "dependencies": {
     "flowbite": "^4.0.2",
-    "tailwindcss": "^4.3.0"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@playwright/test": "^1.60.0",
-    "@types/node": "^25.9.1"
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
   },
   "scripts": {
     "test:e2e": "npx playwright test"
