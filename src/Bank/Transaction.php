@@ -22,7 +22,7 @@ final readonly class Transaction
 
     public function isCredit(): bool
     {
-        return $this->amountCents > 0;
+        return TransactionType::Credit === $this->type();
     }
 
     public function type(): TransactionType

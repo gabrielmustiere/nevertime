@@ -32,5 +32,6 @@ final class TransactionTest extends TestCase
         $transaction = new Transaction('Régularisation', 0, new \DateTimeImmutable(), TransactionCategory::Transfer);
 
         self::assertSame(TransactionType::Credit, $transaction->type());
+        self::assertTrue($transaction->isCredit());
     }
 }
