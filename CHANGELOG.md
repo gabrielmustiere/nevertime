@@ -7,6 +7,28 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-07 — Démo bancaire, recherche & clients mobiles
+
+### ✨ Fonctionnel
+- **Démo bancaire Nevertime Solutions** — opérations consultables avec recherche et filtres en direct.
+- **Recherche Meilisearch** — les transactions sont indexées et filtrables par type.
+- **Onboarding bancaire** — démo d'ouverture de compte en 4 étapes.
+- **Passkeys (WebAuthn)** — page de démo, utilisable aussi dans l'app Android.
+- **Apps mobiles Hotwire Native** — clients Android et iOS, écrans web affichés en plein écran.
+- **Transitions de page** — activées, et désactivées si l'animation réduite est demandée.
+- **Préchargement des liens** — les liens à effet de bord ne sont plus préchargés.
+- **Montant nul** — un montant à zéro n'est plus compté comme un crédit.
+- **Interface mobile** — espacements resserrés.
+
+### 🔧 Technique
+- **Outillage AI Mate** — passé en CLI (0.15).
+- **Docker** — Meilisearch et Mailpit montés, ports de dev dédiés.
+- **Dépendances** — PHP, JS, Android et iOS mises à jour.
+- **Atelier de docs** — migré de `docs/` vers `forge/`.
+- **Commandes Makefile** — bascule prod/dev, `tailwind:build` ajouté à `install`.
+- **CI GitHub Actions** — workflow supprimé.
+- **Tests** — bootstrap PHPUnit corrigé.
+
 ## [1.6.0] - 2026-05-29
 
 ### Added
@@ -151,7 +173,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Frontend Tailwind CSS avec Symfony UX (Stimulus, AssetMapper).
 - Automatisation via Symfony CLI (watch Tailwind, services Docker).
 
-[Unreleased]: https://github.com/gabrielmustiere/symfony-template/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/gabrielmustiere/symfony-native/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/gabrielmustiere/symfony-native/releases/tag/v1.7.0
 [1.6.0]: https://github.com/gabrielmustiere/symfony-template/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/gabrielmustiere/symfony-template/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/gabrielmustiere/symfony-template/compare/v1.4.0...v1.5.0
