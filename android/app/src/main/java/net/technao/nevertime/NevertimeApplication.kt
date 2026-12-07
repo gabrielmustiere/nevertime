@@ -2,9 +2,12 @@ package net.technao.nevertime
 
 import android.app.Application
 import android.content.Context
+import dev.hotwire.core.bridge.BridgeComponentFactory
 import dev.hotwire.core.config.Hotwire
 import dev.hotwire.navigation.config.defaultFragmentDestination
+import dev.hotwire.navigation.config.registerBridgeComponents
 import dev.hotwire.navigation.config.registerFragmentDestinations
+import net.technao.nevertime.sca.ScaComponent
 
 /**
  * Point de configuration Hotwire (exécuté avant la création de l'Activity).
@@ -20,6 +23,7 @@ class NevertimeApplication : Application() {
             WebAuthnWebView(context, null)
         }
 
+        Hotwire.registerBridgeComponents(BridgeComponentFactory("sca", ::ScaComponent))
         Hotwire.registerFragmentDestinations(FullScreenWebFragment::class)
         Hotwire.defaultFragmentDestination = FullScreenWebFragment::class
     }

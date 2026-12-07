@@ -13,6 +13,7 @@ import WebKit
 class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         Hotwire.config.defaultNavigationController = { FullScreenNavigationController() }
+        Hotwire.registerBridgeComponents([ScaComponent.self])
 
         Hotwire.config.makeCustomWebView = { configuration in
             let js = "var s=document.createElement('style');s.textContent='input,select,textarea{font-size:max(16px,1em)!important}';(document.head||document.documentElement).appendChild(s);"

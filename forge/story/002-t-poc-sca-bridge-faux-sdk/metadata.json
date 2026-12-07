@@ -1,0 +1,19 @@
+{
+  "version": 3,
+  "title": "Plan technique — POC SCA : bridge component Hotwire Native vers un faux SDK Treezor",
+  "created": "2026-12-07",
+  "updated": "2026-12-07",
+  "tags": ["sca", "treezor", "hotwire-native", "bridge-component", "poc", "mobile"],
+  "changelog": [
+    {
+      "date": "2026-12-07",
+      "type": "Création",
+      "description": "Plan du POC étape 1 de l'ADR-0004 : bridge sca + faux SDK ES256, PIN/récap natifs, vérification serveur du payload."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "Implémentation",
+      "description": "Étapes 1-6 et 8 livrées, étape 7 validée sur Android seulement ; 47 PHPUnit, 4 E2E, PHPStan/CS verts. Écarts : étape 1 prouvée par le 1er enrôlement Android, pas d'essai jetable ; CSRF par condition de route JSON (le contrôleur CSRF ne couvre que les formulaires) ; onglet SCA ajouté à bank/base.html.twig pour atteindre la page dans l'app ; bouton « Signer puis altérer » et journal des messages bridge pour prouver les critères ; codes network/no_wallet ajoutés au contrat ; DTO ScaTransferPayload/ActivationPayload, helper JwsSigner, NSFaceIDUsageDescription ajoutés ; biométrie non testée (aucune empreinte enrôlée) ; checklist iOS à dérouler à la main (simulateur non pilotable)."
+    }
+  ]
+}

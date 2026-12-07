@@ -44,6 +44,8 @@ security:
         # LiveComponent OnboardingFlow — les autres composants restent protégés.
         - { path: '^/ouverture-de-compte', roles: PUBLIC_ACCESS }
         - { path: '^/_components/OnboardingFlow', roles: PUBLIC_ACCESS }
+        # POC SCA (story 002) : endpoint « faux Treezor » appelé par le SDK natif, sans session.
+        - { path: '^/fake-treezor/', roles: PUBLIC_ACCESS }
         - { path: ^/, roles: ROLE_USER }
         # - { path: ^/profile, roles: ROLE_USER }
 

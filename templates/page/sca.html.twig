@@ -1,0 +1,89 @@
+{% extends 'bank/base.html.twig' %}
+
+{% block title %}SCA · Nevertime Solutions{% endblock %}
+
+{% block body %}
+    <header class="bg-gradient-to-br from-[#0a2540] to-[#16386b] pb-8 pt-[calc(1.5rem+env(safe-area-inset-top))] text-white">
+      <div class="mx-auto max-w-2xl px-5">
+        <div class="flex items-center gap-3">
+            <span class="grid size-10 place-items-center rounded-full bg-white/15">
+                <twig:ux:icon name="tabler:shield-lock" class="size-5.5"/>
+            </span>
+            <div>
+                <h1 class="font-display text-xl font-bold tracking-tight">Labo SCA</h1>
+                <p class="text-xs text-white/60">Bridge natif · faux SDK Treezor</p>
+            </div>
+        </div>
+        <p class="mt-4 text-sm text-white/70">
+            POC de l'ADR-0004 : le PIN et le récapitulatif s'affichent en natif, la preuve ES256 est vérifiée par Symfony.
+        </p>
+      </div>
+    </header>
+
+    <div data-controller="bridge--sca"
+         data-bridge--sca-create-url-value="{{ path('app_sca_wallet_create') }}"
+         data-bridge--sca-delete-url-value="{{ path('app_sca_wallet_delete') }}"
+         data-bridge--sca-transfer-url-value="{{ url('app_sca_transfer') }}"
+         data-bridge--sca-transfer-value="{{ transfer|json_encode }}"
+         class="mx-auto max-w-2xl space-y-5 px-4 pt-6">
+
+        <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100 dark:bg-slate-900 dark:ring-slate-800">
+            <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-slate-400">Wallet</h2>
+            <p data-bridge--sca-target="wallet" data-test="sca-wallet-status" class="mt-2 text-sm text-slate-700 dark:text-slate-300">
+                {% if wallet is null %}Aucun wallet.{% elseif wallet.status.value == 'active' %}Wallet actif.{% else %}Activation en attente.{% endif %}
+            </p>
+        </section>
+
+        <section data-bridge--sca-target="unavailable" data-test="sca-unavailable"
+                 class="rounded-2xl bg-amber-50 p-5 text-sm text-amber-800 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:ring-amber-900">
+            Disponible uniquement dans l'app mobile : la SCA passe par le SDK natif.
+        </section>
+
+        <section data-bridge--sca-target="actions" hidden
+                 class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100 dark:bg-slate-900 dark:ring-slate-800">
+            <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-slate-400">Actions</h2>
+            <dl class="mt-3 mb-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-xl bg-slate-50 p-4 text-sm dark:bg-slate-800/60">
+                <dt class="text-slate-400">Virement</dt><dd class="font-semibold">{{ transfer.amount }} {{ transfer.currency }}</dd>
+                <dt class="text-slate-400">À</dt><dd>{{ transfer.beneficiary.name }}</dd>
+                <dt class="text-slate-400">IBAN</dt><dd class="font-mono text-xs">{{ transfer.beneficiary.iban }}</dd>
+            </dl>
+            <div class="space-y-3">
+                {% set primary = 'inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0a2540] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#16386b] active:scale-[.99]' %}
+                {% set secondary = 'inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-[#0a2540] ring-1 ring-slate-200 transition hover:bg-slate-50 active:scale-[.99] dark:bg-slate-900 dark:text-white dark:ring-slate-700' %}
+                <button type="button" data-action="bridge--sca#enroll" data-test="sca-enroll" class="{{ primary }}">
+                    <twig:ux:icon name="tabler:device-mobile-plus" class="size-5"/> Activer le wallet
+                </button>
+                <button type="button" data-action="bridge--sca#sign" data-test="sca-sign" class="{{ primary }}">
+                    <twig:ux:icon name="tabler:signature" class="size-5"/> Signer le virement
+                </button>
+                <button type="button" data-action="bridge--sca#signTampered" data-test="sca-sign-tampered" class="{{ secondary }}">
+                    <twig:ux:icon name="tabler:bug" class="size-5"/> Signer puis altérer le montant
+                </button>
+                <button type="button" data-action="bridge--sca#changePin" data-test="sca-change-pin" class="{{ secondary }}">
+                    <twig:ux:icon name="tabler:password" class="size-5"/> Changer le PIN
+                </button>
+                <button type="button" data-action="bridge--sca#reset" data-test="sca-reset" class="{{ secondary }}">
+                    <twig:ux:icon name="tabler:trash" class="size-5"/> Supprimer le wallet
+                </button>
+            </div>
+        </section>
+
+        <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100 dark:bg-slate-900 dark:ring-slate-800">
+            <h2 class="mb-3 font-display text-sm font-semibold uppercase tracking-wider text-slate-400">Statut</h2>
+            <p data-bridge--sca-target="status" data-test="sca-status" data-state="idle"
+               class="rounded-xl bg-slate-50 p-4 text-sm text-slate-700 data-[state=ok]:text-emerald-600 data-[state=pending]:text-[#16386b] data-[state=ko]:text-rose-600 dark:bg-slate-800/60 dark:text-slate-300 dark:data-[state=ok]:text-emerald-400 dark:data-[state=pending]:text-sky-400 dark:data-[state=ko]:text-rose-400">
+                En attente d'une action.
+            </p>
+        </section>
+
+        <section class="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+            <div class="mb-3 flex items-center gap-2">
+                <twig:ux:icon name="tabler:terminal-2" class="size-5 text-sky-400"/>
+                <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-white">Messages du bridge</h2>
+            </div>
+            <div data-bridge--sca-target="log" data-test="sca-log" class="max-h-96 overflow-y-auto font-mono text-xs text-slate-300">
+                <p class="text-slate-500">Chaque message web ↔ natif s'affichera ici (le PIN ne doit jamais y apparaître).</p>
+            </div>
+        </section>
+    </div>
+{% endblock %}

@@ -13,6 +13,7 @@ navigationUiKtx = "2.10.2"
 hotwire = "1.4.1"
 coreSplashscreen = "1.2.0"
 webkit = "1.18.0"
+biometric = "1.1.0"
 
 [libraries]
 hotwire-core = { group = "dev.hotwire", name = "core", version.ref = "hotwire" }
@@ -20,6 +21,7 @@ hotwire-navigation-fragments = { group = "dev.hotwire", name = "navigation-fragm
 androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-webkit = { group = "androidx.webkit", name = "webkit", version.ref = "webkit" }
+androidx-biometric = { group = "androidx.biometric", name = "biometric", version.ref = "biometric" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
