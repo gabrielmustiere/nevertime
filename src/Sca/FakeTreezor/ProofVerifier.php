@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Sca\FakeTreezor;
 
-use App\Entity\ScaWallet;
-use App\Enum\Type\ScaWalletStatus;
+use App\Sca\Entity\ScaWallet;
+use App\Sca\Enum\ScaWalletStatus;
 use App\Sca\Exception\InvalidProofException;
 
 /**

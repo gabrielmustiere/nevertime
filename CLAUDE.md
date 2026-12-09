@@ -83,8 +83,8 @@ make ci                                   # Validation locale (lint + tests unit
 - Toute modif de schéma = migration générée par `symfony console make:migration`
 - PHPUnit 12 : `createStub()` sans attentes, `createMock()` avec `expects()`
 - Playwright : sélecteurs `data-test="..."`, config dans `playwright.config.ts`
-- Enums : backed string enums dans `src/Enum/Type/`
-- Mailer : classes dédiées dans `src/Mailer/` avec `TemplatedEmail`
+- Enums : backed string enums dans `src/<Domaine>/Enum/`
+- Mailer : classes dédiées dans `src/<Domaine>/Mailer/` avec `TemplatedEmail`
 
 ## Identifiants de test
 
@@ -97,6 +97,21 @@ make ci                                   # Validation locale (lint + tests unit
 ```
 Request → Controller → Service/Manager → Repository → Entity → Response
 ```
+
+`src/` est rangé **par domaine métier**, puis par rôle Symfony dans chaque domaine. Seul `src/Kernel.php` reste à la racine :
+
+```
+src/<Domaine>/   Controller/ Api/ Entity/ Repository/ Form/ EventSubscriber/ EventListener/ Command/
+                 Twig/Components/ Model/ (objets non persistés) Service/ (managers, catalogues)
+                 Enum/ Exception/
+```
+
+- Domaines : `AccountOpening`, `Backoffice`, `Bank`, `Card`, `Sca`, `Search`, `Security`, `Shared` (transverse : pages, `.well-known`, Hotwire Native, Twig, cloisonnement de l'hôte API).
+- Un entrant vit dans le domaine qu'il sert : contrôleur dans `Controller/`, provider/processor API Platform dans `Api/`, composant Live dans `Twig/Components/`.
+- Une règle métier vit dans le `Service/` de son domaine, jamais dans un entrant (contrôleur, provider/processor API, composant Live).
+- Tests en miroir : `tests/Unit/<Domaine>/<Rôle>/…`, `tests/Functional/<Domaine>/…`.
+- Maker : toujours passer le FQCN complet, sinon `make:*` génère dans les anciens dossiers techniques (`src/Controller/`, `src/Form/`…). Exemples : `symfony console make:entity '\App\<Domaine>\Entity\<Nom>'`, `make:controller '\App\<Domaine>\Controller\<Nom>Controller'`, `make:form '\App\<Domaine>\Form\<Nom>Type'`. Un nouveau domaine à entités ajoute son mapping dans `config/packages/doctrine.yaml`.
+- Composant Twig dans un domaine : déclarer `App\<Domaine>\Twig\Components\` dans `config/packages/twig_component.yaml`.
 
 **Interdit** : QueryBuilder hors repository, logique métier dans controller/entity/repository, `new Service()`, entity qui injecte un service.
 

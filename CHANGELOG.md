@@ -7,6 +7,16 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.12.1] - 2026-12-09 — Code rangé par domaines
+
+### 🔧 Technique
+- **`src/` rangé par domaine métier** — AccountOpening, Backoffice, Bank, Card, Sca, Search, Security et Shared, avec dans chacun les dossiers Symfony habituels (contrôleurs, entités, repositories, modèles, services, enums, exceptions, formulaires, composants Twig). Seul `Kernel.php` reste à la racine.
+- **Adaptateurs API Platform dans leur domaine** — providers et processors rangés dans le domaine qu'ils servent (`Bank`, `Card`, `AccountOpening`), le cloisonnement de l'hôte API dans `Shared`.
+- **Aucun changement de comportement** — mêmes routes, mêmes composants, même schéma de base, aucune migration. Les sessions ouvertes avant la mise à jour sont invalidées : il faut se reconnecter une fois.
+- **Configuration** — un mapping Doctrine par domaine à entités, un namespace de composants Twig par domaine.
+- **Tests rangés en miroir de `src/`** et règles du projet mises à jour dans `CLAUDE.md` (domaines, enums par domaine, commandes Maker avec nom de classe complet).
+- **Story 007** (plan, review, report) : 161 tests PHPUnit, 13 parcours E2E.
+
 ## [1.12.0] - 2026-12-09 — API client & métier partagé
 
 ### ✨ Fonctionnel
@@ -255,7 +265,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Frontend Tailwind CSS avec Symfony UX (Stimulus, AssetMapper).
 - Automatisation via Symfony CLI (watch Tailwind, services Docker).
 
-[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.12.0...HEAD
+[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.12.1...HEAD
+[1.12.1]: https://github.com/gabrielmustiere/nevertime/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.9.0...v1.10.0

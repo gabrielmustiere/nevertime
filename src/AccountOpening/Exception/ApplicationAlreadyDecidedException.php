@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\AccountOpening\Exception;
 
-use App\AccountOpening\AccountApplication;
+use App\AccountOpening\Model\AccountApplication;
 
 final class ApplicationAlreadyDecidedException extends \DomainException
 {

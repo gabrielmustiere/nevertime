@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\AccountOpening\Exception;
 
-use App\Enum\Type\ApplicationStatus;
+use App\AccountOpening\Enum\ApplicationStatus;
 
 /**
  * Seules les décisions « validé » et « refusé » sont acceptées.

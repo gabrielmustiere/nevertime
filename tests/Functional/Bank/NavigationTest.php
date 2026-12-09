@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Functional\Bank;
 
-use App\Search\MeilisearchClientFactory;
-use App\Search\TransactionIndex;
+use App\Search\Service\MeilisearchClientFactory;
+use App\Search\Service\TransactionIndex;
 use App\Tests\Functional\LogsInAdmin;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 

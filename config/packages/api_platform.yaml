@@ -7,7 +7,7 @@ api_platform:
     # Ressources déclarées en YAML : le code métier (src/Card, src/AccountOpening, src/Bank) ne connaît pas l'API.
     mapping:
         paths: ['%kernel.project_dir%/config/api_platform']
-    # Aucune entité exposée : les ressources sont des modèles en mémoire servis par src/Api/State.
+    # Aucune entité exposée : les ressources sont des modèles en mémoire servis par les providers de src/<Domaine>/Api/.
     doctrine:
         enabled: false
     formats:

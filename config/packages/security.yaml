@@ -8,12 +8,12 @@ security:
         # used to reload user from session & other features (e.g. switch_user)
         app_user_provider:
             entity:
-                class: App\Entity\User
+                class: App\Security\Entity\User
                 property: email
         # Backoffice (story 004) : type d'utilisateur distinct, table `admin`.
         admin_user_provider:
             entity:
-                class: App\Entity\Admin
+                class: App\Backoffice\Entity\Admin
                 property: email
 
     firewalls:
@@ -41,12 +41,12 @@ security:
             stateless: true
             provider: app_user_provider
             access_token:
-                token_handler: App\Security\ApiTokenHandler
+                token_handler: App\Security\Authentication\ApiTokenHandler
         main:
             lazy: true
             provider: app_user_provider
             # 401 pour l'app Hotwire Native (connexion ouverte en modale), redirection sinon.
-            entry_point: App\Security\NativeAppEntryPoint
+            entry_point: App\Security\Authentication\NativeAppEntryPoint
             form_login:
                 login_path: app_login
                 check_path: app_login

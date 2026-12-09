@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Card\Exception;
 
-use App\Card\Card;
-use App\Enum\Type\CardStatus;
+use App\Card\Enum\CardStatus;
+use App\Card\Model\Card;
 
 /**
  * Bloquer une carte déjà bloquée, ou débloquer une carte active.

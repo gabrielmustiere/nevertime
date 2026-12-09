@@ -11,13 +11,26 @@ doctrine:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
         auto_mapping: true
+        # Un mapping par domaine qui porte des entités (story 007).
         mappings:
-            App:
+            Security:
                 type: attribute
                 is_bundle: false
-                dir: '%kernel.project_dir%/src/Entity'
-                prefix: 'App\Entity'
-                alias: App
+                dir: '%kernel.project_dir%/src/Security/Entity'
+                prefix: 'App\Security\Entity'
+                alias: Security
+            Backoffice:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Backoffice/Entity'
+                prefix: 'App\Backoffice\Entity'
+                alias: Backoffice
+            Sca:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Sca/Entity'
+                prefix: 'App\Sca\Entity'
+                alias: Sca
         controller_resolver:
             auto_mapping: false
 

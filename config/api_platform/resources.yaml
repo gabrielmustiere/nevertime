@@ -1,21 +1,21 @@
 # Ressources de l'API client (story 006), déclarées hors du code métier :
 # les modèles exposés sont ceux du front et du backoffice, sans attribut API Platform.
-# Les providers et processors (src/Api/State) ne font qu'appeler les catalogues et managers partagés.
+# Les providers et processors (src/<Domaine>/Api/) ne font qu'appeler les catalogues et managers partagés.
 resources:
-    App\Bank\Account:
+    App\Bank\Model\Account:
         shortName: Account
         description: Compte du client connecté, avec ses opérations (DemoBankProvider).
-        provider: App\Api\State\AccountProvider
+        provider: App\Bank\Api\AccountProvider
         operations:
             ApiPlatform\Metadata\GetCollection:
                 uriTemplate: /accounts
             ApiPlatform\Metadata\Get:
                 uriTemplate: /accounts/{id}
 
-    App\Card\Card:
+    App\Card\Model\Card:
         shortName: Card
         description: Carte du client connecté (CardCatalog). Blocage via CardManager, comme le front et le backoffice.
-        provider: App\Api\State\CardProvider
+        provider: App\Card\Api\CardProvider
         operations:
             ApiPlatform\Metadata\GetCollection:
                 uriTemplate: /cards
@@ -31,7 +31,7 @@ resources:
                 throwOnNotFound: true
                 deserialize: false
                 status: 200
-                processor: App\Api\State\CardStatusProcessor
+                processor: App\Card\Api\CardStatusProcessor
                 extraProperties:
                     cardStatus: blocked
             _api_card_unblock:
@@ -44,23 +44,23 @@ resources:
                 throwOnNotFound: true
                 deserialize: false
                 status: 200
-                processor: App\Api\State\CardStatusProcessor
+                processor: App\Card\Api\CardStatusProcessor
                 extraProperties:
                     cardStatus: active
 
-    App\AccountOpening\AccountApplication:
+    App\AccountOpening\Model\AccountApplication:
         shortName: AccountApplication
         description: Dossier d'ouverture de compte déposé via AccountOpeningManager, comme le parcours d'onboarding du front.
         operations:
             ApiPlatform\Metadata\Post:
                 uriTemplate: /account-applications
-                input: App\Onboarding\OnboardingData
-                processor: App\Api\State\AccountApplicationProcessor
+                input: App\AccountOpening\Model\OnboardingData
+                processor: App\AccountOpening\Api\AccountApplicationProcessor
                 # Mêmes contraintes que le formulaire d'onboarding : les quatre étapes.
                 validationContext:
                     groups: [etape1, etape2, etape3, etape4]
 
 properties:
-    App\AccountOpening\AccountApplication:
+    App\AccountOpening\Model\AccountApplication:
         reference:
             identifier: true
