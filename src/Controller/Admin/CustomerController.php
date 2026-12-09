@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Backoffice\DemoBackofficeProvider;
+use App\Card\CardCatalog;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
@@ -15,6 +16,7 @@ final class CustomerController extends AbstractController
 {
     public function __construct(
         private readonly DemoBackofficeProvider $backoffice,
+        private readonly CardCatalog $cards,
     ) {
     }
 
@@ -35,7 +37,7 @@ final class CustomerController extends AbstractController
         return $this->render('admin/customers/show.html.twig', [
             'customer' => $customer,
             'accounts' => $this->backoffice->accountsOf($customer),
-            'cards' => $this->backoffice->cardsOf($customer),
+            'cards' => $this->cards->cardsOf($customer->id),
         ]);
     }
 }

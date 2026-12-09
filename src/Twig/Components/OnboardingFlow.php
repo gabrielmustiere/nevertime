@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Twig\Components;
 
+use App\AccountOpening\AccountOpeningManager;
 use App\Form\OnboardingType;
 use App\Onboarding\OfferCatalog;
 use App\Onboarding\OnboardingData;
@@ -41,6 +42,10 @@ final class OnboardingFlow
     #[LiveProp]
     public bool $completed = false;
 
+    /** Référence du dossier déposé (AccountOpeningManager), affichée à l'écran final. */
+    #[LiveProp]
+    public ?string $reference = null;
+
     /** Étape ③ : analyse factice de la pièce en cours (piloté serveur, animé via Stimulus). */
     #[LiveProp]
     public bool $analyzing = false;
@@ -51,6 +56,7 @@ final class OnboardingFlow
     public function __construct(
         private readonly OfferCatalog $catalog,
         private readonly FormFactoryInterface $formFactory,
+        private readonly AccountOpeningManager $accountOpening,
     ) {
         $this->data = new OnboardingData();
     }
@@ -90,6 +96,11 @@ final class OnboardingFlow
     {
         // Étape 4 : revalide l'ensemble du parcours avant de conclure.
         $this->submitForm();
+
+        // Même dépôt que l'API (POST /v1/account-applications) : AccountOpeningManager.
+        $data = $this->getForm()->getData();
+        \assert($data instanceof OnboardingData);
+        $this->reference = $this->accountOpening->submit($data)->reference;
         $this->completed = true;
     }
 
@@ -128,6 +139,7 @@ final class OnboardingFlow
     {
         $this->step = self::FIRST_STEP;
         $this->completed = false;
+        $this->reference = null;
         $this->analyzing = false;
         $this->data = new OnboardingData();
         $this->resetForm();

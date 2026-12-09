@@ -29,8 +29,9 @@ Template Symfony 8 **mobile-first** : un monolithe full-stack Symfony rendu en H
 - **Framework** : Symfony `8.2.*` full-stack (`framework-bundle`) — source : `composer.json`
 - **ORM / données** : Doctrine ORM `^3.8` + DoctrineBundle `^3.4.2` + migrations `^4.0.1` — source : `composer.json`, `migrations/`
 - **Libs structurantes** : Symfony Messenger (transport Doctrine), Security, Mailer, Serializer, Validator, Form, Translation, Notifier, HTTP Client, Expression Language — source : `composer.json`
+- **API** : API Platform `^5.0` (`api-platform/symfony`, tests `api-platform/test`) sur l'hôte dédié `api.nevertime.wip`, préfixe `/v1`, firewall `api` stateless à jeton Bearer de démo ; ressources déclarées en YAML (`config/api_platform/`) sur les modèles métier, providers/processors dans `src/Api/State/` ; support Doctrine désactivé — source : `composer.json`, `config/packages/api_platform.yaml`, story 006
 - **Architecture** : `Controller → Service/Manager → Repository → Entity` ; QueryBuilder confiné aux repositories, pas de logique métier dans controller/entity — source : `CLAUDE.md`, arborescence `src/`
-- **Découpage `src/`** : `Controller/`, `Entity/`, `Repository/`, `Enum/`, `Twig/`, `Bank/` (domaine bancaire de démo : `Account`, `Customer`, `Transaction`, `DemoBankProvider`), `Native/` (`AppNativeConfiguration.php`, intégration Hotwire Native côté serveur) — source : `src/`
+- **Découpage `src/`** : `Controller/`, `Entity/`, `Repository/`, `Enum/`, `Twig/`, `Bank/` (domaine bancaire de démo : `Account`, `Customer`, `Transaction`, `DemoBankProvider`), `Card/` et `AccountOpening/` (métier partagé par le front, le backoffice et l'API : catalogues, managers, exceptions), `Api/` (adaptateurs API Platform), `Native/` (`AppNativeConfiguration.php`, intégration Hotwire Native côté serveur) — source : `src/`
 
 ## Frontend
 
@@ -101,3 +102,4 @@ App mobile-first : la WebView charge l'application Symfony ; la couche native fo
 - 2026-06-02 — Création — inventaire initial
 - 2026-12-07 — Mise à jour des dépendances — Symfony 8.2, Turbo 8, tailwind-bundle 1.0, AI Mate 0.15 (CLI), Meilisearch v1.59, ports dev dédiés, mobile (AGP 9.5, Hotwire 1.3/1.4)
 - 2026-12-07 — Suppression de la CI GitHub Actions — validation locale uniquement
+- 2026-12-09 — Ajout d'API Platform 5 (story 006) — API client sur `api.nevertime.wip`, métier partagé `src/Card/` et `src/AccountOpening/`

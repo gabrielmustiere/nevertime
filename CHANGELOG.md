@@ -7,6 +7,19 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-09 — API client & métier partagé
+
+### ✨ Fonctionnel
+- **API client** — une API REST sur `api.nevertime.wip/v1` : lire ses comptes et ses cartes, bloquer ou débloquer une carte, déposer un dossier d'ouverture de compte. Accès par jeton, documentation interactive sur `/v1/docs`.
+- **Verrouiller sa carte** — l'interrupteur de l'écran Cartes agit réellement et confirme par un message (rien n'est conservé).
+- **Référence de dossier** — à la fin de l'ouverture de compte, la référence du dossier s'affiche.
+- **Validation d'un dossier plus stricte** — le backoffice refuse de valider un dossier dont la vérification d'identité est incomplète.
+
+### 🔧 Technique
+- **Métier partagé par trois entrants** — `CardManager` et `AccountOpeningManager` portent les règles, appelées à l'identique par le front, le backoffice et l'API, avec des erreurs traduites en message (web) ou en 409/422 (API).
+- **API Platform 5 déclarée en YAML**, sans attribut dans le code métier ; hôte dédié cloisonné et pare-feu à jeton, fermé tant qu'aucun jeton n'est configuré.
+- **Story 006** (plan, review, report) et **tests** : 160 tests PHPUnit, 13 parcours E2E.
+
 ## [1.11.0] - 2026-12-09 — Navigation native iOS & Android
 
 ### ✨ Fonctionnel
@@ -242,7 +255,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Frontend Tailwind CSS avec Symfony UX (Stimulus, AssetMapper).
 - Automatisation via Symfony CLI (watch Tailwind, services Docker).
 
-[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.11.0...HEAD
+[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.12.0...HEAD
+[1.12.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.8.0...v1.9.0

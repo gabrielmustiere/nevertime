@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
-use App\Backoffice\AccountApplication;
+use App\AccountOpening\AccountApplication;
+use App\AccountOpening\AccountApplicationCatalog;
 use App\Backoffice\BackofficeCustomer;
 use App\Backoffice\DemoBackofficeProvider;
 use App\Enum\Type\ApplicationStatus;
@@ -16,12 +17,12 @@ use Symfony\Component\Routing\Attribute\Route;
 final class DashboardController extends AbstractController
 {
     #[Route(path: '/', name: 'dashboard')]
-    public function index(DemoBackofficeProvider $backoffice): Response
+    public function index(DemoBackofficeProvider $backoffice, AccountApplicationCatalog $applications): Response
     {
         return $this->render('admin/dashboard.html.twig', [
             'kpis' => $backoffice->kpis(),
             'pending_applications' => array_filter(
-                $backoffice->applications(),
+                $applications->applications(),
                 static fn (AccountApplication $a): bool => ApplicationStatus::Pending === $a->status,
             ),
             'flagged_customers' => array_filter($backoffice->customers(), static fn (BackofficeCustomer $c): bool => $c->flagged),

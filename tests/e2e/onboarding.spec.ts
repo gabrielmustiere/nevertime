@@ -59,6 +59,8 @@ test('happy path : 4 étapes, analyse, retour-arrière, succès et recommencer',
   // Succès animé + recommencer.
   await expect(page.locator('[data-test="onboarding-success"]')).toBeVisible();
   await expect(page.locator('body')).toContainText('Bienvenue');
+  // Dossier déposé via AccountOpeningManager, le même service que l'API.
+  await expect(page.locator('[data-test="onboarding-reference"]')).toHaveText('OUV-2026-0419');
   await page.locator('[data-test="onboarding-restart"]').click();
   await expect(page.locator('h1')).toContainText('Faisons connaissance');
   await expect(page.locator('[data-test="firstName"]')).toHaveValue('');

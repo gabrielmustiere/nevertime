@@ -90,6 +90,7 @@ make ci                                   # Validation locale (lint + tests unit
 
 - `admin@example.com` / `password` (ROLE_USER) — client, app bancaire
 - `backoffice@example.com` / `password` (ROLE_ADMIN) — backoffice sur `admin.nevertime.wip` (entité `Admin`)
+- `Authorization: Bearer nevertime-demo-token` — API client sur `api.nevertime.wip/v1` (authentifie `admin@example.com`, cf. `API_DEMO_TOKEN`), doc sur `/v1/docs`
 
 ## Architecture
 

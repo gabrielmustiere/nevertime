@@ -4,15 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\Functional\Admin;
 
+use App\Tests\Functional\GeneratesCsrfToken;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 final class BackofficeScreensTest extends WebTestCase
 {
     use BackofficeClient;
+    use GeneratesCsrfToken;
 
     /**
      * @return iterable<string, array{string, string}>
@@ -134,6 +133,30 @@ final class BackofficeScreensTest extends WebTestCase
         self::assertSelectorTextContains('[role="alert"]', 'Dossier OUV-2026-0417 de Hugo Bernard refusé.');
     }
 
+    public function testApprovingApplicationWithIncompleteKycShowsError(): void
+    {
+        $client = $this->createBackofficeClient();
+        $crawler = $client->request('GET', '/dossiers');
+
+        $client->submit($crawler->filter('[data-test="admin-application-approve-OUV-2026-0416"]')->form());
+
+        self::assertResponseRedirects('/dossiers');
+        $client->followRedirect();
+        self::assertSelectorTextContains('[role="alert"]', 'Le dossier OUV-2026-0416 ne peut pas être validé : KYC incomplet.');
+    }
+
+    public function testBlockingAnAlreadyBlockedCardShowsError(): void
+    {
+        $client = $this->createBackofficeClient();
+        $client->request('GET', '/cartes');
+
+        $client->request('POST', '/cartes/c-1006/statut', ['_token' => $this->csrfToken($client, 'card-c-1006'), 'status' => 'blocked']);
+
+        self::assertResponseRedirects('/cartes');
+        $client->followRedirect();
+        self::assertSelectorTextContains('[role="alert"]', 'La carte •••• •••• •••• 9104 est déjà bloquée.');
+    }
+
     public function testApplicationActionWithInvalidCsrfTokenIsRefused(): void
     {
         $client = $this->createBackofficeClient();
@@ -176,27 +199,5 @@ final class BackofficeScreensTest extends WebTestCase
 
         $client->request('POST', '/dossiers/inconnu/decision', ['_token' => $this->csrfToken($client, 'application-inconnu'), 'decision' => 'approved']);
         self::assertResponseStatusCodeSame(404);
-    }
-
-    /**
-     * Jeton CSRF valide dans la session du client (pour atteindre le contrôleur avec un identifiant forgé).
-     */
-    private function csrfToken(KernelBrowser $client, string $id): string
-    {
-        $request = $client->getRequest();
-        $requestStack = static::getContainer()->get(RequestStack::class);
-        $tokenManager = static::getContainer()->get(CsrfTokenManagerInterface::class);
-        self::assertInstanceOf(RequestStack::class, $requestStack);
-        self::assertInstanceOf(CsrfTokenManagerInterface::class, $tokenManager);
-
-        $requestStack->push($request);
-        try {
-            $token = $tokenManager->getToken($id)->getValue();
-            $request->getSession()->save();
-        } finally {
-            $requestStack->pop();
-        }
-
-        return $token;
     }
 }

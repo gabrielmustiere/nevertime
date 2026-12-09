@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\AccountOpening\AccountApplicationCatalog;
+use App\AccountOpening\AccountOpeningManager;
+use App\AccountOpening\Exception\ApplicationAlreadyDecidedException;
+use App\AccountOpening\Exception\InvalidDecisionException;
+use App\AccountOpening\Exception\KycIncompleteException;
 use App\Backoffice\DemoBackofficeProvider;
 use App\Enum\Type\ApplicationStatus;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -19,6 +24,8 @@ final class ApplicationController extends AbstractController
 {
     public function __construct(
         private readonly DemoBackofficeProvider $backoffice,
+        private readonly AccountApplicationCatalog $applications,
+        private readonly AccountOpeningManager $manager,
     ) {
     }
 
@@ -26,29 +33,34 @@ final class ApplicationController extends AbstractController
     public function index(): Response
     {
         return $this->render('admin/applications/index.html.twig', [
-            'applications' => $this->backoffice->applications(),
+            'applications' => $this->applications->applications(),
         ]);
     }
 
     /**
-     * Action cosmétique (POC) : rien n'est persisté, seul le flash confirme.
+     * Règles partagées (AccountOpeningManager) ; rien n'est persisté (POC), seul le flash confirme.
      */
     #[Route(path: '/dossiers/{reference}/decision', name: 'applications_decision', methods: ['POST'])]
     #[IsCsrfTokenValid(new Expression('"application-" ~ args["reference"]'))]
     public function decide(string $reference, Request $request): Response
     {
-        $application = $this->backoffice->application($reference) ?? throw $this->createNotFoundException();
-        $decision = ApplicationStatus::tryFrom($request->getPayload()->getString('decision'));
-        if (!\in_array($decision, [ApplicationStatus::Approved, ApplicationStatus::Rejected], true)) {
-            throw new BadRequestHttpException('Décision inconnue.');
-        }
+        $application = $this->applications->application($reference) ?? throw $this->createNotFoundException();
+        $decision = ApplicationStatus::tryFrom($request->getPayload()->getString('decision'))
+            ?? throw new BadRequestHttpException('Décision inconnue.');
 
-        $this->addFlash('success', \sprintf(
-            'Dossier %s de %s %s.',
-            $application->reference,
-            $application->applicantName,
-            ApplicationStatus::Approved === $decision ? 'validé' : 'refusé',
-        ));
+        try {
+            $application = $this->manager->decide($application, $decision);
+            $this->addFlash('success', \sprintf(
+                'Dossier %s de %s %s.',
+                $application->reference,
+                $application->applicantName,
+                ApplicationStatus::Approved === $application->status ? 'validé' : 'refusé',
+            ));
+        } catch (InvalidDecisionException $e) {
+            throw new BadRequestHttpException($e->getMessage(), $e);
+        } catch (ApplicationAlreadyDecidedException|KycIncompleteException $e) {
+            $this->addFlash('error', $e->getMessage());
+        }
 
         return $this->redirectToRoute('admin_applications');
     }

@@ -139,6 +139,9 @@ final class OnboardingFlowTest extends KernelTestCase
 
         self::assertTrue($this->flow($component)->completed);
         self::assertStringContainsString('Bienvenue', (string) $component->render());
+        // Dossier déposé via AccountOpeningManager, comme par l'API.
+        self::assertSame('OUV-2026-0419', $this->flow($component)->reference);
+        self::assertStringContainsString('OUV-2026-0419', (string) $component->render());
     }
 
     public function testRestartResetsTheJourney(): void
@@ -154,6 +157,7 @@ final class OnboardingFlowTest extends KernelTestCase
         $component->call('restart');
 
         self::assertFalse($this->flow($component)->completed);
+        self::assertNull($this->flow($component)->reference);
         self::assertSame(1, $this->flow($component)->step);
         // Données effacées après réinitialisation.
         self::assertStringNotContainsString('juliette.lecomte@example.fr', (string) $component->render());

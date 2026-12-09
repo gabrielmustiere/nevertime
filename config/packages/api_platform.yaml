@@ -1,0 +1,33 @@
+api_platform:
+    title: Nevertime API
+    description: API client (POC story 006). Mêmes services métier que le front et le backoffice.
+    version: 1.0.0
+    # Chemins en kebab-case, comme /account-applications (y compris les IRI générées).
+    path_segment_name_generator: api_platform.metadata.path_segment_name_generator.dash
+    # Ressources déclarées en YAML : le code métier (src/Card, src/AccountOpening, src/Bank) ne connaît pas l'API.
+    mapping:
+        paths: ['%kernel.project_dir%/config/api_platform']
+    # Aucune entité exposée : les ressources sont des modèles en mémoire servis par src/Api/State.
+    doctrine:
+        enabled: false
+    formats:
+        jsonld: ['application/ld+json']
+        json: ['application/json']
+    docs_formats:
+        jsonopenapi: ['application/vnd.openapi+json']
+        html: ['text/html']
+    swagger:
+        http_auth:
+            bearer:
+                scheme: bearer
+    # Exceptions métier → codes HTTP. Les valeurs par défaut d'API Platform sont reprises
+    # parce que cette clé les remplace.
+    exception_to_status:
+        Symfony\Component\Serializer\Exception\ExceptionInterface: 400
+        ApiPlatform\Metadata\Exception\InvalidArgumentException: 400
+        App\Card\Exception\CardStatusUnchangedException: 409
+        App\AccountOpening\Exception\UnknownOfferException: 422
+    defaults:
+        stateless: true
+        cache_headers:
+            vary: ['Content-Type', 'Authorization', 'Origin']

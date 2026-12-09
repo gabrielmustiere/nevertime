@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Backoffice;
+namespace App\AccountOpening;
 
 use App\Enum\Type\ApplicationStatus;
 
 /**
- * Dossier d'ouverture de compte en attente de décision (score de risque 0–100).
+ * Dossier d'ouverture de compte (score de risque 0–100), partagé par le front client,
+ * le backoffice et l'API.
  */
 final readonly class AccountApplication
 {
@@ -20,5 +21,10 @@ final readonly class AccountApplication
         public int $riskScore,
         public bool $kycComplete,
     ) {
+    }
+
+    public function withStatus(ApplicationStatus $status): self
+    {
+        return new self($this->reference, $this->applicantName, $this->offerName, $this->submittedAt, $status, $this->riskScore, $this->kycComplete);
     }
 }

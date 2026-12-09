@@ -4,22 +4,31 @@ declare(strict_types=1);
 
 namespace App\Backoffice;
 
+use App\AccountOpening\AccountApplication;
+use App\AccountOpening\AccountApplicationCatalog;
 use App\Bank\Account;
 use App\Bank\DemoBankProvider;
+use App\Card\Card;
+use App\Card\CardCatalog;
 use App\Enum\Type\ApplicationStatus;
 use App\Enum\Type\CardStatus;
 
 /**
  * Données 100 % factices du backoffice (story 004), sur le modèle de DemoBankProvider :
- * aucune persistance, les actions du backoffice sont cosmétiques.
+ * aucune persistance : les actions du backoffice appliquent les règles partagées sans rien conserver.
  *
  * La cliente de l'app mobile (Camille Moreau) fait partie du portefeuille : sa fiche
  * reprend ses comptes et opérations de DemoBankProvider.
+ *
+ * Les cartes et les dossiers d'ouverture sont du métier partagé avec le front et l'API :
+ * ils vivent dans CardCatalog et AccountApplicationCatalog (story 006).
  */
 final readonly class DemoBackofficeProvider
 {
     public function __construct(
         private DemoBankProvider $bank,
+        private CardCatalog $cards,
+        private AccountApplicationCatalog $applications,
     ) {
     }
 
@@ -97,74 +106,6 @@ final readonly class DemoBackofficeProvider
     }
 
     /**
-     * @return list<BackofficeCard>
-     */
-    public function cards(): array
-    {
-        return [
-            new BackofficeCard('c-1001', 'NS-2049-7731', 'Camille Moreau', 'Visa Premier', '4821', '09/28', CardStatus::Active, 184250),
-            new BackofficeCard('c-1002', 'NS-2049-7731', 'Camille Moreau', 'Visa Classic (virtuelle)', '7310', '03/27', CardStatus::Active, 12990),
-            new BackofficeCard('c-1003', 'NS-1187-0254', 'Julien Lefèvre', 'Visa Classic', '0458', '11/27', CardStatus::Active, 96430),
-            new BackofficeCard('c-1004', 'NS-3320-4471', 'Sophie Garnier', 'Visa Classic', '6627', '05/29', CardStatus::Active, 41275),
-            new BackofficeCard('c-1005', 'NS-0915-6630', 'Atelier Durand SARL', 'Visa Business', '3392', '01/28', CardStatus::Active, 1268400),
-            new BackofficeCard('c-1006', 'NS-4402-1958', 'Karim Benali', 'Visa Classic', '9104', '07/27', CardStatus::Blocked, 0),
-            new BackofficeCard('c-1007', 'NS-2268-3317', 'Élodie Roussel', 'Visa Infinite', '2286', '10/29', CardStatus::Active, 532180),
-            new BackofficeCard('c-1008', 'NS-5531-0782', 'Thomas Mercier', 'Visa Classic', '5570', '02/28', CardStatus::Active, 68920),
-            new BackofficeCard('c-1009', 'NS-6610-2245', 'Inès Fontaine', 'Visa Premier', '1843', '12/28', CardStatus::Active, 157360),
-            new BackofficeCard('c-1010', 'NS-7084-9903', 'Lucas Perrin', 'Visa Classic', '6031', '04/29', CardStatus::Blocked, 0),
-            new BackofficeCard('c-1011', 'NS-8142-5526', 'Boulangerie Chevalier', 'Visa Business', '7719', '08/28', CardStatus::Active, 845210),
-        ];
-    }
-
-    public function card(string $id): ?BackofficeCard
-    {
-        foreach ($this->cards() as $card) {
-            if ($card->id === $id) {
-                return $card;
-            }
-        }
-
-        return null;
-    }
-
-    /**
-     * @return list<BackofficeCard>
-     */
-    public function cardsOf(BackofficeCustomer $customer): array
-    {
-        return array_values(array_filter(
-            $this->cards(),
-            static fn (BackofficeCard $card): bool => $card->customerId === $customer->id,
-        ));
-    }
-
-    /**
-     * @return list<AccountApplication>
-     */
-    public function applications(): array
-    {
-        return [
-            new AccountApplication('OUV-2026-0418', 'Manon Lambert', 'Compte Confort', new \DateTimeImmutable('2026-12-09 09:12'), ApplicationStatus::Pending, 18, true),
-            new AccountApplication('OUV-2026-0417', 'Hugo Bernard', 'Compte Essentiel', new \DateTimeImmutable('2026-12-08 17:45'), ApplicationStatus::Pending, 42, true),
-            new AccountApplication('OUV-2026-0416', 'Clara Petit', 'Compte Premium', new \DateTimeImmutable('2026-12-08 11:03'), ApplicationStatus::Pending, 71, false),
-            new AccountApplication('OUV-2026-0415', 'Nathan Robert', 'Compte Essentiel', new \DateTimeImmutable('2026-12-07 15:27'), ApplicationStatus::Pending, 9, true),
-            new AccountApplication('OUV-2026-0414', 'Léa Dubois', 'Compte Confort', new \DateTimeImmutable('2026-12-06 10:58'), ApplicationStatus::Approved, 12, true),
-            new AccountApplication('OUV-2026-0413', 'Maxime Girard', 'Compte Premium', new \DateTimeImmutable('2026-12-05 16:31'), ApplicationStatus::Rejected, 88, false),
-        ];
-    }
-
-    public function application(string $reference): ?AccountApplication
-    {
-        foreach ($this->applications() as $application) {
-            if ($application->reference === $reference) {
-                return $application;
-            }
-        }
-
-        return null;
-    }
-
-    /**
      * @return list<AuditEntry>
      */
     public function auditLog(): array
@@ -187,12 +128,12 @@ final readonly class DemoBackofficeProvider
     public function kpis(): array
     {
         $pending = \count(array_filter(
-            $this->applications(),
+            $this->applications->applications(),
             static fn (AccountApplication $a): bool => ApplicationStatus::Pending === $a->status,
         ));
         $blocked = \count(array_filter(
-            $this->cards(),
-            static fn (BackofficeCard $c): bool => CardStatus::Blocked === $c->status,
+            $this->cards->cards(),
+            static fn (Card $c): bool => CardStatus::Blocked === $c->status,
         ));
 
         return [

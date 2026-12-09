@@ -35,6 +35,13 @@ security:
             logout:
                 path: admin_logout
                 target: admin_login
+        # API client (story 006) : uniquement sur l'hôte API, sans session, jeton Bearer.
+        api:
+            host: '^%app.api_host%$'
+            stateless: true
+            provider: app_user_provider
+            access_token:
+                token_handler: App\Security\ApiTokenHandler
         main:
             lazy: true
             provider: app_user_provider
@@ -61,6 +68,9 @@ security:
         # Backoffice (story 004) : règles filtrées par hôte, en tête pour primer sur `^/`.
         - { host: '^%app.admin_host%$', path: ^/login, roles: PUBLIC_ACCESS }
         - { host: '^%app.admin_host%$', path: ^/, roles: ROLE_ADMIN }
+        # API client (story 006) : documentation publique, le reste sous jeton.
+        - { host: '^%app.api_host%$', path: '^/v1/docs', roles: PUBLIC_ACCESS }
+        - { host: '^%app.api_host%$', path: ^/, roles: ROLE_USER }
         - { path: '^/\.well-known/apple-app-site-association$', roles: PUBLIC_ACCESS }
         - { path: '^/\.well-known/assetlinks\.json$', roles: PUBLIC_ACCESS }
         - { path: ^/login, roles: PUBLIC_ACCESS }

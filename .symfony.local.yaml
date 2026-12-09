@@ -2,6 +2,7 @@ proxy:
     domains:
         - nevertime
         - admin.nevertime
+        - api.nevertime
 
 workers:
     docker_compose: ~

@@ -1,0 +1,7 @@
+# API client (story 006) : uniquement sur l'hôte API, préfixe versionné.
+# Le préfixe évite la collision avec /api/comptes/{id}/transactions (POC React) côté client.
+api_platform:
+    resource: .
+    type: api_platform
+    prefix: /v1
+    host: '%app.api_host%'

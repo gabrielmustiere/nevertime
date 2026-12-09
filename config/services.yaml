@@ -10,6 +10,8 @@ parameters:
     # Hôte du backoffice (story 004) : les routes admin y sont contraintes.
     # Paramètre et non %env()% : le routeur refuse les variables d'env dans `host`.
     app.admin_host: 'admin.nevertime.wip'
+    # Hôte de l'API client (story 006), même raison.
+    app.api_host: 'api.nevertime.wip'
 
 services:
     # default configuration for services in *this* file
@@ -43,3 +45,4 @@ services:
 when@test:
     parameters:
         app.admin_host: 'admin.localhost'
+        app.api_host: 'api.localhost'

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
-use App\Backoffice\DemoBackofficeProvider;
+use App\Card\CardCatalog;
+use App\Card\CardManager;
+use App\Card\Exception\CardStatusUnchangedException;
 use App\Enum\Type\CardStatus;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\ExpressionLanguage\Expression;
@@ -18,7 +20,8 @@ use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
 final class CardController extends AbstractController
 {
     public function __construct(
-        private readonly DemoBackofficeProvider $backoffice,
+        private readonly CardCatalog $cards,
+        private readonly CardManager $manager,
     ) {
     }
 
@@ -26,27 +29,32 @@ final class CardController extends AbstractController
     public function index(): Response
     {
         return $this->render('admin/cards/index.html.twig', [
-            'cards' => $this->backoffice->cards(),
+            'cards' => $this->cards->cards(),
         ]);
     }
 
     /**
-     * Action cosmétique (POC) : rien n'est persisté, seul le flash confirme.
+     * Règle partagée (CardManager) ; rien n'est persisté (POC), seul le flash confirme.
      */
     #[Route(path: '/{id}/statut', name: '_status', methods: ['POST'])]
     #[IsCsrfTokenValid(new Expression('"card-" ~ args["id"]'))]
     public function status(string $id, Request $request): Response
     {
-        $card = $this->backoffice->card($id) ?? throw $this->createNotFoundException();
+        $card = $this->cards->card($id) ?? throw $this->createNotFoundException();
         $status = CardStatus::tryFrom($request->getPayload()->getString('status'))
             ?? throw new BadRequestHttpException('Statut de carte inconnu.');
 
-        $this->addFlash('success', \sprintf(
-            'Carte %s de %s %s.',
-            $card->maskedNumber(),
-            $card->customerName,
-            CardStatus::Blocked === $status ? 'bloquée' : 'débloquée',
-        ));
+        try {
+            $card = $this->manager->changeStatus($card, $status);
+            $this->addFlash('success', \sprintf(
+                'Carte %s de %s %s.',
+                $card->maskedNumber(),
+                $card->customerName,
+                CardStatus::Blocked === $card->status ? 'bloquée' : 'débloquée',
+            ));
+        } catch (CardStatusUnchangedException $e) {
+            $this->addFlash('error', $e->getMessage());
+        }
 
         return 'customer' === $request->getPayload()->getString('from')
             ? $this->redirectToRoute('admin_clients_show', ['id' => $card->customerId])

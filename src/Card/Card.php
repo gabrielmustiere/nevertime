@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Backoffice;
+namespace App\Card;
 
 use App\Enum\Type\CardStatus;
 
 /**
- * Carte bancaire vue du backoffice. Dépenses du mois en centimes.
+ * Carte bancaire, partagée par le front client, le backoffice et l'API. Dépenses du mois en centimes.
  */
-final readonly class BackofficeCard
+final readonly class Card
 {
     public function __construct(
         public string $id,
@@ -26,5 +26,10 @@ final readonly class BackofficeCard
     public function maskedNumber(): string
     {
         return '•••• •••• •••• ' . $this->lastFour;
+    }
+
+    public function withStatus(CardStatus $status): self
+    {
+        return new self($this->id, $this->customerId, $this->customerName, $this->product, $this->lastFour, $this->expiresAt, $status, $this->monthlySpendCents);
     }
 }

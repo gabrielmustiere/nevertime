@@ -1,4 +1,4 @@
-{# Action cosmétique (POC) : bloquer / débloquer une carte. #}
+{# Bloquer / débloquer une carte via CardManager (règle partagée, rien n'est persisté). #}
 {% set blocked = card.status.value == 'blocked' %}
 <form method="post" action="{{ path('admin_cards_status', {id: card.id}) }}" class="inline">
     <input type="hidden" name="_token" value="{{ csrf_token('card-' ~ card.id) }}">
