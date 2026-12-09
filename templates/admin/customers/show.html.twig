@@ -1,0 +1,93 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ customer.fullName }}{% endblock %}
+{% block page_title %}Fiche client{% endblock %}
+
+{% block body %}
+    <a href="{{ path('admin_clients') }}" class="mb-6 inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-900">
+        <twig:ux:icon name="tabler:arrow-left" class="size-4"/> Clients
+    </a>
+
+    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-xs" data-test="admin-customer-header">
+        <div class="flex items-center gap-4">
+            <span class="grid size-14 place-items-center rounded-full bg-brand-soft font-display text-lg font-bold text-fg-brand-strong">{{ customer.initials }}</span>
+            <div class="flex-1">
+                <div class="flex items-center gap-2">
+                    <h2 class="font-display text-xl font-bold text-slate-900" data-test="admin-customer-name">{{ customer.fullName }}</h2>
+                    <twig:Badge variant="gray">{{ customer.segment }}</twig:Badge>
+                    {% if customer.flagged %}<twig:Badge variant="warning">Surveillance</twig:Badge>{% endif %}
+                </div>
+                <div class="mt-1 text-sm text-slate-500">{{ customer.id }} · {{ customer.email }} · {{ customer.city }} · client depuis {{ customer.memberSince|date('m/Y') }}</div>
+            </div>
+            <div class="text-right">
+                <div class="text-xs uppercase tracking-wider text-slate-500">Encours total</div>
+                <div class="font-display text-2xl font-bold text-slate-900">{{ customer.totalBalanceCents|money }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-6 grid grid-cols-2 gap-6">
+        <section class="rounded-xl border border-slate-200 bg-white shadow-xs">
+            <header class="border-b border-slate-200 px-5 py-4">
+                <h3 class="font-display text-base font-semibold text-slate-900">Comptes</h3>
+            </header>
+            <ul class="divide-y divide-slate-100">
+                {% for account in accounts %}
+                    <li class="flex items-center justify-between px-5 py-3">
+                        <div class="flex items-center gap-3">
+                            <twig:ux:icon name="{{ account.icon }}" class="size-5 text-slate-400"/>
+                            <div>
+                                <div class="text-sm font-semibold text-slate-900">{{ account.name }}</div>
+                                <div class="font-mono text-xs text-slate-500">{{ account.maskedIban }}</div>
+                            </div>
+                        </div>
+                        <span class="font-mono text-sm">{{ account.balanceCents|money }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="rounded-xl border border-slate-200 bg-white shadow-xs" data-test="admin-customer-cards">
+            <header class="border-b border-slate-200 px-5 py-4">
+                <h3 class="font-display text-base font-semibold text-slate-900">Cartes</h3>
+            </header>
+            <ul class="divide-y divide-slate-100">
+                {% for card in cards %}
+                    <li class="flex items-center justify-between px-5 py-3">
+                        <div>
+                            <div class="text-sm font-semibold text-slate-900">{{ card.product }}</div>
+                            <div class="font-mono text-xs text-slate-500">{{ card.maskedNumber }} · exp. {{ card.expiresAt }}</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <twig:Badge variant="{{ card.status.badge }}" shape="pill">{{ card.status.label }}</twig:Badge>
+                            {{ include('admin/cards/_status_form.html.twig', {card: card, from: 'customer'}) }}
+                        </div>
+                    </li>
+                {% else %}
+                    <li class="px-5 py-6 text-center text-sm text-slate-500">Aucune carte.</li>
+                {% endfor %}
+            </ul>
+        </section>
+    </div>
+
+    {% set transactions = accounts|map(a => a.transactions)|reduce((carry, t) => carry|merge(t), [])|sort((a, b) => b.date <=> a.date)|slice(0, 8) %}
+    {% if transactions is not empty %}
+        <section class="mt-6 rounded-xl border border-slate-200 bg-white shadow-xs" data-test="admin-customer-transactions">
+            <header class="border-b border-slate-200 px-5 py-4">
+                <h3 class="font-display text-base font-semibold text-slate-900">Dernières opérations</h3>
+            </header>
+            <table class="w-full text-left text-sm">
+                <tbody class="divide-y divide-slate-100">
+                    {% for transaction in transactions %}
+                        <tr>
+                            <td class="px-5 py-2.5 font-mono text-xs text-slate-500">{{ transaction.date|date('d/m/Y') }}</td>
+                            <td class="px-5 py-2.5 text-slate-900">{{ transaction.label }}</td>
+                            <td class="px-5 py-2.5 text-slate-500">{{ transaction.category.label }}</td>
+                            <td class="px-5 py-2.5 text-right font-mono {{ transaction.isCredit ? 'text-emerald-600' : 'text-slate-900' }}">{{ transaction.amountCents|money(true) }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    {% endif %}
+{% endblock %}

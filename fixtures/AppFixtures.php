@@ -2,6 +2,7 @@
 
 namespace DataFixtures;
 
+use App\Entity\Admin;
 use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -22,6 +23,14 @@ class AppFixtures extends Fixture
         $user->setRoles(['ROLE_USER']);
 
         $manager->persist($user);
+
+        // Backoffice (story 004) : type d'utilisateur distinct, firewall `admin`.
+        $admin = new Admin();
+        $admin->setEmail('backoffice@example.com');
+        $admin->setFullName('Alex Martin');
+        $admin->setPassword($this->passwordHasher->hashPassword($admin, 'password'));
+
+        $manager->persist($admin);
         $manager->flush();
     }
 }

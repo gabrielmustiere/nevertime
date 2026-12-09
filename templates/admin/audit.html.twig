@@ -1,0 +1,10 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Journal d'audit{% endblock %}
+{% block page_title %}Journal d'audit{% endblock %}
+
+{% block body %}
+    <section class="rounded-xl border border-slate-200 bg-white shadow-xs">
+        {{ include('admin/_audit_list.html.twig', {entries: entries}) }}
+    </section>
+{% endblock %}

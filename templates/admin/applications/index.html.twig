@@ -1,0 +1,60 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Dossiers d'ouverture{% endblock %}
+{% block page_title %}Dossiers d'ouverture{% endblock %}
+
+{% block body %}
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+                <tr>
+                    <th class="px-5 py-3 font-medium">Dossier</th>
+                    <th class="px-5 py-3 font-medium">Offre</th>
+                    <th class="px-5 py-3 font-medium">Déposé le</th>
+                    <th class="px-5 py-3 font-medium">KYC</th>
+                    <th class="px-5 py-3 font-medium">Risque</th>
+                    <th class="px-5 py-3 font-medium">Statut</th>
+                    <th class="px-5 py-3 font-medium"></th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for application in applications %}
+                    {% set risk_class = application.riskScore >= 70 ? 'bg-rose-500' : (application.riskScore >= 40 ? 'bg-amber-500' : 'bg-emerald-500') %}
+                    <tr data-test="admin-application-row">
+                        <td class="px-5 py-3">
+                            <div class="font-semibold text-slate-900">{{ application.applicantName }}</div>
+                            <div class="font-mono text-xs text-slate-500">{{ application.reference }}</div>
+                        </td>
+                        <td class="px-5 py-3">{{ application.offerName }}</td>
+                        <td class="px-5 py-3 font-mono text-xs">{{ application.submittedAt|date('d/m/Y H:i') }}</td>
+                        <td class="px-5 py-3">
+                            {% if application.kycComplete %}
+                                <twig:Badge variant="success">Complet</twig:Badge>
+                            {% else %}
+                                <twig:Badge variant="warning">Pièces manquantes</twig:Badge>
+                            {% endif %}
+                        </td>
+                        <td class="px-5 py-3">
+                            <div class="flex items-center gap-2">
+                                <div class="h-1.5 w-20 overflow-hidden rounded-full bg-slate-100">
+                                    <div class="h-full {{ risk_class }}" style="width: {{ application.riskScore }}%"></div>
+                                </div>
+                                <span class="font-mono text-xs">{{ application.riskScore }}</span>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3"><twig:Badge variant="{{ application.status.badge }}" shape="pill">{{ application.status.label }}</twig:Badge></td>
+                        <td class="px-5 py-3 text-right">
+                            {% if application.status.value == 'pending' %}
+                                <form method="post" action="{{ path('admin_applications_decision', {reference: application.reference}) }}" class="inline-flex gap-2">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('application-' ~ application.reference) }}">
+                                    <twig:Button type="submit" name="decision" value="approved" size="xs" variant="success" data-test="admin-application-approve-{{ application.reference }}">Valider</twig:Button>
+                                    <twig:Button type="submit" name="decision" value="rejected" size="xs" variant="outline-danger" data-test="admin-application-reject-{{ application.reference }}">Refuser</twig:Button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

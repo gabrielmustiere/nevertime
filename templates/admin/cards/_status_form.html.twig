@@ -1,0 +1,11 @@
+{# Action cosmétique (POC) : bloquer / débloquer une carte. #}
+{% set blocked = card.status.value == 'blocked' %}
+<form method="post" action="{{ path('admin_cards_status', {id: card.id}) }}" class="inline">
+    <input type="hidden" name="_token" value="{{ csrf_token('card-' ~ card.id) }}">
+    <input type="hidden" name="status" value="{{ blocked ? 'active' : 'blocked' }}">
+    <input type="hidden" name="from" value="{{ from }}">
+    <twig:Button type="submit" size="xs" variant="{{ blocked ? 'outline-success' : 'outline-danger' }}" data-test="admin-card-toggle-{{ card.id }}">
+        <twig:ux:icon name="{{ blocked ? 'tabler:lock-open' : 'tabler:lock' }}" class="mr-1 size-4"/>
+        {{ blocked ? 'Débloquer' : 'Bloquer' }}
+    </twig:Button>
+</form>

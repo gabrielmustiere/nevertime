@@ -10,12 +10,31 @@ security:
             entity:
                 class: App\Entity\User
                 property: email
+        # Backoffice (story 004) : type d'utilisateur distinct, table `admin`.
+        admin_user_provider:
+            entity:
+                class: App\Entity\Admin
+                property: email
 
     firewalls:
         dev:
             # Ensure dev tools and static assets are always allowed
             pattern: ^/(_profiler|_wdt|assets|build)/
             security: false
+        # Backoffice (story 004) : uniquement sur l'hôte admin, avant `main`.
+        # Contexte distinct : la session admin n'authentifie pas côté client, et inversement.
+        admin:
+            host: '^%app.admin_host%$'
+            lazy: true
+            provider: admin_user_provider
+            form_login:
+                login_path: admin_login
+                check_path: admin_login
+                enable_csrf: true
+                default_target_path: admin_dashboard
+            logout:
+                path: admin_logout
+                target: admin_login
         main:
             lazy: true
             provider: app_user_provider
@@ -37,6 +56,9 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
+        # Backoffice (story 004) : règles filtrées par hôte, en tête pour primer sur `^/`.
+        - { host: '^%app.admin_host%$', path: ^/login, roles: PUBLIC_ACCESS }
+        - { host: '^%app.admin_host%$', path: ^/, roles: ROLE_ADMIN }
         - { path: '^/\.well-known/apple-app-site-association$', roles: PUBLIC_ACCESS }
         - { path: '^/\.well-known/assetlinks\.json$', roles: PUBLIC_ACCESS }
         - { path: ^/login, roles: PUBLIC_ACCESS }

@@ -1,0 +1,54 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Clients{% endblock %}
+{% block page_title %}Clients{% endblock %}
+
+{% block body %}
+    <form method="get" action="{{ path('admin_clients') }}" class="mb-6 flex gap-3" data-test="admin-customers-search">
+        <div class="relative w-96">
+            <twig:ux:icon name="tabler:search" class="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-slate-400"/>
+            <input type="search" name="q" value="{{ query }}" placeholder="Nom, e-mail, ville, n° client…"
+                   data-test="admin-customers-query"
+                   class="block w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"/>
+        </div>
+        <twig:Button type="submit">Rechercher</twig:Button>
+    </form>
+
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+                <tr>
+                    <th class="px-5 py-3 font-medium">Client</th>
+                    <th class="px-5 py-3 font-medium">N° client</th>
+                    <th class="px-5 py-3 font-medium">Ville</th>
+                    <th class="px-5 py-3 font-medium">Segment</th>
+                    <th class="px-5 py-3 text-right font-medium">Encours</th>
+                    <th class="px-5 py-3 font-medium"></th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for customer in customers %}
+                    <tr class="hover:bg-slate-50" data-test="admin-customer-row">
+                        <td class="px-5 py-3">
+                            <div class="font-semibold text-slate-900">{{ customer.fullName }}</div>
+                            <div class="text-xs text-slate-500">{{ customer.email }}</div>
+                        </td>
+                        <td class="px-5 py-3 font-mono text-xs">{{ customer.id }}</td>
+                        <td class="px-5 py-3">{{ customer.city }}</td>
+                        <td class="px-5 py-3">
+                            <twig:Badge variant="gray">{{ customer.segment }}</twig:Badge>
+                            {% if customer.flagged %}<twig:Badge variant="warning" class="ml-1">Surveillance</twig:Badge>{% endif %}
+                        </td>
+                        <td class="px-5 py-3 text-right font-mono">{{ customer.totalBalanceCents|money }}</td>
+                        <td class="px-5 py-3 text-right">
+                            <a href="{{ path('admin_clients_show', {id: customer.id}) }}" data-test="admin-customer-link-{{ customer.id }}"
+                               class="text-sm font-medium text-fg-brand hover:underline">Fiche</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="px-5 py-10 text-center text-slate-500" data-test="admin-customers-empty">Aucun client ne correspond à « {{ query }} ».</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

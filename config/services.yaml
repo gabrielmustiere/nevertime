@@ -7,6 +7,9 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    # Hôte du backoffice (story 004) : les routes admin y sont contraintes.
+    # Paramètre et non %env()% : le routeur refuse les variables d'env dans `host`.
+    app.admin_host: 'admin.nevertime.wip'
 
 services:
     # default configuration for services in *this* file
@@ -36,3 +39,7 @@ services:
     App\Search\TransactionIndex:
         arguments:
             $indexName: '%env(MEILISEARCH_INDEX)%'
+
+when@test:
+    parameters:
+        app.admin_host: 'admin.localhost'

@@ -7,6 +7,21 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-09 — Backoffice admin multi-usage
+
+### ✨ Fonctionnel
+- **Backoffice administrateur** — un espace réservé aux équipes sur `admin.nevertime.wip` : tableau de bord (KPI, dossiers à traiter, clients sous surveillance), clients avec recherche et fiche, cartes à bloquer ou débloquer, dossiers d'ouverture à valider ou refuser, journal d'audit. Les actions sont factices : elles affichent une confirmation sans rien modifier.
+- **Compte administrateur distinct** — les administrateurs ont leur propre connexion, séparée de celle des clients (démo : `backoffice@example.com` / `password`). Un client ne peut pas entrer dans le backoffice, et inversement.
+- **Réservé à l'ordinateur** — l'app mobile affiche « Disponible uniquement sur ordinateur » si elle ouvre le backoffice. Le thème est émeraude, pour le distinguer de l'app client.
+
+### 🔧 Technique
+- **Un second usage dans la même application Symfony** — domaine et routes dédiés (paramètre `app.admin_host`), firewall `admin`, entité `Admin` avec sa table et sa migration. Les routes admin passent avant celles du front, qui partagent `/` et `/login`.
+- **Cloisonnement par hôte** — sur le domaine admin, une page du front répond 404 et les WebViews Hotwire Native reçoivent un 403.
+- **Thème par tokens CSS** — surcharge de l'accent sous `[data-theme="admin"]`, sans modifier les composants Twig. `data-theme` est aussi posé sur `<body>`, parce que Turbo ne met pas à jour `<html>` après une soumission de formulaire.
+- **Données factices** — `DemoBackofficeProvider` en mémoire, dans le style de `DemoBankProvider`.
+- **Domaine local** — `admin.nevertime` ajouté dans `.symfony.local.yaml`. Il faut relancer `symfony serve` pour qu'il soit pris en compte.
+- **Story 004** (plan, review, report) et **tests** : 33 tests fonctionnels et 7 unitaires, 3 parcours E2E Playwright.
+
 ## [1.9.0] - 2026-12-07 — Labo React & composants UX React
 
 ### ✨ Fonctionnel
@@ -211,7 +226,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Frontend Tailwind CSS avec Symfony UX (Stimulus, AssetMapper).
 - Automatisation via Symfony CLI (watch Tailwind, services Docker).
 
-[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.7.1...v1.8.0
 [1.7.1]: https://github.com/gabrielmustiere/nevertime/compare/v1.7.0...v1.7.1

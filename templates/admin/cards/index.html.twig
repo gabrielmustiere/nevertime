@@ -1,0 +1,38 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Cartes{% endblock %}
+{% block page_title %}Cartes{% endblock %}
+
+{% block body %}
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+                <tr>
+                    <th class="px-5 py-3 font-medium">Carte</th>
+                    <th class="px-5 py-3 font-medium">Titulaire</th>
+                    <th class="px-5 py-3 font-medium">Expiration</th>
+                    <th class="px-5 py-3 text-right font-medium">Dépenses du mois</th>
+                    <th class="px-5 py-3 font-medium">Statut</th>
+                    <th class="px-5 py-3 font-medium"></th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for card in cards %}
+                    <tr data-test="admin-card-row">
+                        <td class="px-5 py-3">
+                            <div class="font-semibold text-slate-900">{{ card.product }}</div>
+                            <div class="font-mono text-xs text-slate-500">{{ card.maskedNumber }}</div>
+                        </td>
+                        <td class="px-5 py-3">
+                            <a href="{{ path('admin_clients_show', {id: card.customerId}) }}" class="hover:underline">{{ card.customerName }}</a>
+                        </td>
+                        <td class="px-5 py-3 font-mono text-xs">{{ card.expiresAt }}</td>
+                        <td class="px-5 py-3 text-right font-mono">{{ card.monthlySpendCents|money }}</td>
+                        <td class="px-5 py-3"><twig:Badge variant="{{ card.status.badge }}" shape="pill">{{ card.status.label }}</twig:Badge></td>
+                        <td class="px-5 py-3 text-right">{{ include('admin/cards/_status_form.html.twig', {card: card, from: 'cards'}) }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

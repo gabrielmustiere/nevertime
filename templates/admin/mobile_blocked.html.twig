@@ -1,0 +1,18 @@
+{% extends 'admin/security.html.twig' %}
+
+{% block title %}Indisponible sur mobile{% endblock %}
+
+{% block body %}
+    <div class="flex min-h-full items-center justify-center bg-slate-950 px-6 py-12">
+        <div class="w-full max-w-sm text-center" data-test="admin-mobile-blocked">
+            <span class="mx-auto grid size-14 place-items-center rounded-2xl bg-brand/15 text-fg-brand-subtle">
+                <twig:ux:icon name="tabler:device-desktop" class="size-7"/>
+            </span>
+            <h1 class="mt-6 font-display text-2xl font-bold tracking-tight text-white">Disponible uniquement sur ordinateur</h1>
+            <p class="mt-3 text-sm text-slate-400">
+                Le backoffice Nevertime n'est pas accessible depuis l'application mobile.
+                Ouvrez-le depuis un navigateur sur votre poste de travail.
+            </p>
+        </div>
+    </div>
+{% endblock %}

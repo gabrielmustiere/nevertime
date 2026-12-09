@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full" data-theme="admin">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Backoffice{% endblock %} · Nevertime</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=PT+Mono&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon"
+          href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><rect width=%22128%22 height=%22128%22 rx=%2224%22 fill=%22%23020617%22/><text y=%221.05em%22 x=%220.5em%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2272%22 font-weight=%22700%22 fill=%22%2310B981%22>N</text></svg>">
+    {% block javascripts %}
+        {{ importmap('app') }}
+    {% endblock %}
+</head>
+<body class="h-full min-w-[1024px] bg-slate-100 font-body text-slate-700 antialiased" data-theme="admin">
+
+{% set nav = [
+    { route: 'admin_dashboard', label: 'Tableau de bord', icon: 'tabler:layout-dashboard', test: 'dashboard' },
+    { route: 'admin_clients', label: 'Clients', icon: 'tabler:users', test: 'clients' },
+    { route: 'admin_cards', label: 'Cartes', icon: 'tabler:credit-card', test: 'cards' },
+    { route: 'admin_applications', label: 'Dossiers d\'ouverture', icon: 'tabler:file-certificate', test: 'applications' },
+    { route: 'admin_audit', label: 'Journal d\'audit', icon: 'tabler:list-search', test: 'audit' },
+] %}
+{% set current_route = app.request.attributes.get('_route') %}
+
+<aside class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-slate-950 text-slate-300">
+    <div class="flex h-16 items-center gap-3 border-b border-slate-800 px-6">
+        <span class="grid size-8 place-items-center rounded-md bg-brand font-display text-sm font-bold text-white" data-test="admin-logo">N</span>
+        <div class="leading-tight">
+            <div class="font-display text-sm font-semibold text-white">Nevertime</div>
+            <div class="text-2xs uppercase tracking-[0.2em] text-emerald-400">Backoffice</div>
+        </div>
+    </div>
+
+    <nav class="flex-1 space-y-1 px-3 py-6" data-test="admin-nav">
+        {% for item in nav %}
+            {% set active = current_route starts with item.route %}
+            <a href="{{ path(item.route) }}" data-test="admin-nav-{{ item.test }}"
+               class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition {{ active ? 'bg-brand/15 text-white' : 'hover:bg-slate-800/70 hover:text-white' }}">
+                <twig:ux:icon name="{{ item.icon }}" class="size-5 {{ active ? 'text-emerald-400' : 'text-slate-500' }}"/>
+                {{ item.label }}
+            </a>
+        {% endfor %}
+    </nav>
+
+    <div class="border-t border-slate-800 px-6 py-4 text-2xs uppercase tracking-wider text-slate-500">
+        Environnement de démonstration
+    </div>
+</aside>
+
+<div class="pl-64">
+    <header class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-8">
+        <div class="flex items-center gap-3">
+            <h1 class="font-display text-lg font-semibold text-slate-900" data-test="admin-page-title">{% block page_title %}{% endblock %}</h1>
+            <span class="rounded-full bg-brand-soft px-2.5 py-0.5 text-2xs font-semibold uppercase tracking-wider text-fg-brand">Backoffice</span>
+        </div>
+        {% if app.user %}
+            <div class="flex items-center gap-4">
+                <div class="text-right leading-tight">
+                    <div class="text-sm font-semibold text-slate-900" data-test="admin-current-user">{{ app.user.fullName }}</div>
+                    <div class="text-xs text-slate-500">{{ app.user.userIdentifier }}</div>
+                </div>
+                <a href="{{ path('admin_logout') }}" data-turbo-prefetch="false" data-test="admin-logout"
+                   class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                    <twig:ux:icon name="tabler:logout" class="size-4"/>
+                    Déconnexion
+                </a>
+            </div>
+        {% endif %}
+    </header>
+
+    <main class="mx-auto max-w-7xl px-8 py-8">
+        {% block body %}{% endblock %}
+    </main>
+</div>
+
+{% include 'common/flash-messages.html.twig' %}
+
+</body>
+</html>

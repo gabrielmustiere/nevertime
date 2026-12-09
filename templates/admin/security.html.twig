@@ -1,0 +1,19 @@
+{# Gabarit des pages admin hors session (connexion, refus mobile) : même <html> que
+   admin/base.html.twig pour que le thème survive à la soumission Turbo du login. #}
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-slate-950" data-theme="admin">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Backoffice{% endblock %} · Nevertime</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=PT+Mono&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    {% block javascripts %}
+        {{ importmap('app') }}
+    {% endblock %}
+</head>
+<body class="h-full bg-slate-950 font-body antialiased" data-theme="admin">
+{% block body %}{% endblock %}
+</body>
+</html>

@@ -235,6 +235,25 @@
     --color-dark-backdrop: var(--color-gray-950);
 }
 
+/* Backoffice (story 004) : même design system, accent émeraude au lieu du violet.
+   Les composants Twig lisent ces tokens : ils suivent sans être modifiés. */
+[data-theme="admin"] {
+    --color-fg-brand-subtle: var(--color-emerald-200);
+    --color-fg-brand: var(--color-emerald-700);
+    --color-fg-brand-strong: var(--color-emerald-900);
+    --color-brand-softer: var(--color-emerald-50);
+    --color-brand-soft: var(--color-emerald-100);
+    --color-brand: var(--color-emerald-600);
+    --color-brand-medium: var(--color-emerald-200);
+    --color-brand-strong: var(--color-emerald-700);
+    --color-brand-subtle: var(--color-emerald-200);
+    --color-brand-light: var(--color-emerald-500);
+}
+
+[data-theme="admin"] .turbo-progress-bar {
+    background: var(--color-emerald-500);
+}
+
 @layer base {
     /* Mobile-first / Hotwire Native : désactive le zoom au double-tap
        (conserve le pinch-to-zoom pour l'accessibilité). */

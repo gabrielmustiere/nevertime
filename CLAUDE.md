@@ -88,7 +88,8 @@ make ci                                   # Validation locale (lint + tests unit
 
 ## Identifiants de test
 
-- `admin@example.com` / `password` (ROLE_USER)
+- `admin@example.com` / `password` (ROLE_USER) — client, app bancaire
+- `backoffice@example.com` / `password` (ROLE_ADMIN) — backoffice sur `admin.nevertime.wip` (entité `Admin`)
 
 ## Architecture
 
