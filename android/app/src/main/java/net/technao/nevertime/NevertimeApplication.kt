@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import dev.hotwire.core.bridge.BridgeComponentFactory
 import dev.hotwire.core.config.Hotwire
+import dev.hotwire.core.turbo.config.PathConfiguration
 import dev.hotwire.navigation.config.defaultFragmentDestination
 import dev.hotwire.navigation.config.registerBridgeComponents
 import dev.hotwire.navigation.config.registerFragmentDestinations
@@ -24,7 +25,16 @@ class NevertimeApplication : Application() {
         }
 
         Hotwire.registerBridgeComponents(BridgeComponentFactory("sca", ::ScaComponent))
-        Hotwire.registerFragmentDestinations(FullScreenWebFragment::class)
-        Hotwire.defaultFragmentDestination = FullScreenWebFragment::class
+        // Comportement de chaque URL (modale, plein écran, pull-to-refresh) : servi par Symfony.
+        Hotwire.loadPathConfiguration(
+            context = this,
+            location = PathConfiguration.Location(remoteFileUrl = "$ROOT_URL/config/android_v1.json")
+        )
+        Hotwire.registerFragmentDestinations(
+            AppWebFragment::class,
+            FullScreenWebFragment::class,
+            AuthenticationWebFragment::class
+        )
+        Hotwire.defaultFragmentDestination = AppWebFragment::class
     }
 }

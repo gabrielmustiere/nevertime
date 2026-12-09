@@ -17,8 +17,11 @@ document.addEventListener('turbo:load', () => {
 // Dégrade sans animation si l'API est absente (ex. WKWebView iOS < 18) ou si
 // l'utilisateur préfère réduire les animations : même sans animation, une
 // transition dure quelques frames pendant lesquelles les clics sont absorbés.
+// Dans l'app Hotwire Native, l'animation est celle de la pile native : pas de cross-fade en plus.
+const isNativeApp = navigator.userAgent.includes('Hotwire Native');
+
 document.addEventListener('turbo:before-render', (event) => {
-    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (isNativeApp || !document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
     }
 

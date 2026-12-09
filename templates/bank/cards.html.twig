@@ -1,11 +1,13 @@
 {% extends 'bank/base.html.twig' %}
 
-{% block title %}Mes cartes · Nevertime Solutions{% endblock %}
+{% block screen_title %}Ma carte{% endblock %}
 
 {% block body %}
     <div class="mx-auto max-w-2xl">
-    <header class="px-5 pt-[calc(1.25rem+env(safe-area-inset-top))]">
-        <h1 class="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Ma carte</h1>
+    <header class="px-5 {{ ux_is_native() ? 'pt-4' : 'pt-[calc(1.25rem+env(safe-area-inset-top))]' }}">
+        {% if not ux_is_native() %}
+            <h1 data-test="cards-title" class="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Ma carte</h1>
+        {% endif %}
         <p class="mt-0.5 text-sm text-slate-500">Visa Premier · Compte courant</p>
     </header>
 

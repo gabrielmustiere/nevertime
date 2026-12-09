@@ -12,7 +12,8 @@
         {% block importmap %}{{ importmap('app') }}{% endblock %}
     {% endblock %}
 </head>
-<body class="h-full pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] bg-white font-body text-gray-800 antialiased dark:bg-gray-950 dark:text-gray-200">
+{# Dans l'app, la connexion s'affiche sous une barre de titre système : pas de marge de barre d'état. #}
+<body class="h-full {{ ux_is_native() ? '' : 'pt-[env(safe-area-inset-top)]' }} pb-[env(safe-area-inset-bottom)] bg-white font-body text-gray-800 antialiased dark:bg-gray-950 dark:text-gray-200">
 
 {% include 'common/flash-messages.html.twig' %}
 

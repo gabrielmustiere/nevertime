@@ -1,0 +1,4 @@
+# Routes « historical location » de Symfony UX Native (recede / refresh / resume) :
+# cibles des redirections NativeNavigator qui ferment une modale dans l'app.
+ux_native:
+    resource: '@UXNativeBundle/config/routes.php'

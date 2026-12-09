@@ -3,4 +3,14 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="ic_launcher_background">#FBF9F7</color>
+
+    <!-- Palette neutre des barres système (barre de titre, barre d'onglets), alignée sur le web. -->
+    <color name="brand">#0A2540</color>
+    <color name="on_brand">#FFFFFF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_container">#FFFFFF</color>
+    <color name="on_surface">#0F172A</color>
+    <color name="on_surface_variant">#64748B</color>
+    <color name="tab_indicator">#E2E8F0</color>
+    <color name="on_tab_indicator">#0A2540</color>
 </resources>

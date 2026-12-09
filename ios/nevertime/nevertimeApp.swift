@@ -12,17 +12,18 @@ import WebKit
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        Hotwire.config.defaultNavigationController = { FullScreenNavigationController() }
+        // Comportement de chaque URL (modale, plein écran, pull-to-refresh) : servi par Symfony.
+        Hotwire.loadPathConfiguration(from: [.server(rootURL.appending(path: "config/ios_v1.json"))])
         Hotwire.registerBridgeComponents([ScaComponent.self])
+        // L'ouverture de compte se ferme par un bouton système (jamais la connexion : AppWebViewController).
+        Hotwire.config.showDoneButtonOnModals = true
+        Hotwire.config.defaultViewController = { url in AppWebViewController(url: url) }
 
         Hotwire.config.makeCustomWebView = { configuration in
             let js = "var s=document.createElement('style');s.textContent='input,select,textarea{font-size:max(16px,1em)!important}';(document.head||document.documentElement).appendChild(s);"
             let script = WKUserScript(source: js, injectionTime: .atDocumentEnd, forMainFrameOnly: false)
             configuration.userContentController.addUserScript(script)
-            let webView = WKWebView(frame: .zero, configuration: configuration)
-            // Plein écran : les safe areas sont gérées côté web (viewport-fit=cover + env(safe-area-inset-*)).
-            webView.scrollView.contentInsetAdjustmentBehavior = .never
-            return webView
+            return WKWebView(frame: .zero, configuration: configuration)
         }
 
         return true

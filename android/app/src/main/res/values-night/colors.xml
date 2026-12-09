@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette neutre sombre des barres système, alignée sur le web (ardoise). -->
+    <color name="brand">#FFFFFF</color>
+    <color name="on_brand">#0A2540</color>
+    <color name="surface">#0F172A</color>
+    <color name="surface_container">#0F172A</color>
+    <color name="on_surface">#F1F5F9</color>
+    <color name="on_surface_variant">#94A3B8</color>
+    <color name="tab_indicator">#1E293B</color>
+    <color name="on_tab_indicator">#FFFFFF</color>
+</resources>

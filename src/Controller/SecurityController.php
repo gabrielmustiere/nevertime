@@ -15,6 +15,12 @@ class SecurityController extends AbstractController
     )]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
+        // Déjà connecté : l'accueil. Dans l'app, un rafraîchissement de la connexion
+        // après une connexion réussie ne doit pas laisser l'écran de connexion affiché.
+        if (null !== $this->getUser()) {
+            return $this->redirectToRoute('app_bank_home');
+        }
+
         $error = $authenticationUtils->getLastAuthenticationError();
 
         $lastUsername = $authenticationUtils->getLastUsername();

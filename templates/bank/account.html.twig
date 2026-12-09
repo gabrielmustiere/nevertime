@@ -1,23 +1,28 @@
 {% extends 'bank/base.html.twig' %}
 
-{% block title %}{{ account.name }} · Nevertime Solutions{% endblock %}
+{% block screen_title %}{{ account.name }}{% endblock %}
 
 {% block body %}
     {# Hero compte #}
-    <header class="bg-gradient-to-br from-[#0a2540] to-[#16386b] pb-6 pt-[calc(1rem+env(safe-area-inset-top))] text-white">
+    {# Dans l'app, la barre de titre système porte le retour et le nom du compte. #}
+    <header class="bg-gradient-to-br from-[#0a2540] to-[#16386b] pb-6 {{ ux_is_native() ? 'pt-4' : 'pt-[calc(1rem+env(safe-area-inset-top))]' }} text-white">
       <div class="mx-auto max-w-2xl px-5">
-        <a href="{{ path('app_bank_home') }}" class="-ml-2 inline-flex items-center gap-1 rounded-lg p-2 text-sm text-white/80">
+        {% if not ux_is_native() %}
+        <a href="{{ path('app_bank_home') }}" data-test="account-back" class="-ml-2 inline-flex items-center gap-1 rounded-lg p-2 text-sm text-white/80">
             <twig:ux:icon name="tabler:chevron-left" class="size-5"/>
             Comptes
         </a>
+        {% endif %}
 
-        <div class="mt-4 flex items-center gap-3">
+        <div class="{{ ux_is_native() ? '' : 'mt-4' }} flex items-center gap-3">
             <span class="grid size-10 place-items-center rounded-full bg-white/15">
                 <twig:ux:icon name="{{ account.icon }}" class="size-5.5"/>
             </span>
             <div>
-                <p class="font-display font-semibold">{{ account.name }}</p>
-                <p class="text-xs text-white/60">{{ account.type }}</p>
+                {% if not ux_is_native() %}
+                    <p data-test="account-name" class="font-display font-semibold">{{ account.name }}</p>
+                {% endif %}
+                <p data-test="account-type" class="text-xs text-white/60">{{ account.type }}</p>
             </div>
         </div>
 

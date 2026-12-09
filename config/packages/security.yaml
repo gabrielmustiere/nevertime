@@ -38,6 +38,8 @@ security:
         main:
             lazy: true
             provider: app_user_provider
+            # 401 pour l'app Hotwire Native (connexion ouverte en modale), redirection sinon.
+            entry_point: App\Security\NativeAppEntryPoint
             form_login:
                 login_path: app_login
                 check_path: app_login
@@ -45,8 +47,8 @@ security:
                 default_target_path: app_bank_home
             logout:
                 path: app_logout
-                # where to redirect after logout
-                # target: app_any_route
+                # Directement la connexion : dans l'app, elle s'ouvre en modale par-dessus l'onglet courant.
+                target: app_login
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
@@ -66,6 +68,8 @@ security:
         # LiveComponent OnboardingFlow — les autres composants restent protégés.
         - { path: '^/ouverture-de-compte', roles: PUBLIC_ACCESS }
         - { path: '^/_components/OnboardingFlow', roles: PUBLIC_ACCESS }
+        # Hotwire Native : cibles des redirections NativeNavigator (fermeture de modale), y compris hors session.
+        - { path: '^/(recede|refresh|resume)_historical_location$', roles: PUBLIC_ACCESS }
         # POC SCA (story 002) : endpoint « faux Treezor » appelé par le SDK natif, sans session.
         - { path: '^/fake-treezor/', roles: PUBLIC_ACCESS }
         - { path: ^/, roles: ROLE_USER }

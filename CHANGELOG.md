@@ -7,6 +7,22 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-09 — Navigation native iOS & Android
+
+### ✨ Fonctionnel
+- **Navigation native dans l'app** — barre d'onglets système (Comptes, Cartes, Profil), chaque onglet garde son historique ; barre de titre et retour système, accueil en plein écran ; tirer vers le bas pour rafraîchir.
+- **Connexion et ouverture de compte en feuille** — la connexion s'ouvre par-dessus l'app et ne se ferme pas tant qu'on n'est pas connecté ; l'ouverture de compte se ferme sur l'accueil rechargé.
+- **Une navigation commune** — Comptes, Cartes, Profil partout (desktop, navigateur mobile, app) ; WebAuthn, SCA et React passent dans une section « Labo » du Profil.
+- **Android au même niveau qu'iOS** — barre de navigation inférieure, thème neutre clair et sombre.
+
+### 🔧 Technique
+- **Configuration de navigation partagée** — un seul jeu de règles servi par Symfony à iOS (`/config/ios_v1.json`) et Android (`/config/android_v1.json`).
+- **Non connecté = 401 pour l'app** — redirection inchangée pour le navigateur ; `NativeAppEntryPoint` et `NativeAppLoginSuccessListener`.
+- **Fermeture de feuille** — routes « historical location » de Symfony UX Native, ouvertes en accès public.
+- **Chrome web conditionnel** — `ux_is_native()` masque ce que le système affiche déjà ; titres courts dans l'app.
+- **Story 005** (pitch, plan, review, report, checklist native) et **tests** : 115 tests PHPUnit, 13 parcours E2E.
+- **Validation iOS sur simulateur** reportée en dette (`report.md`).
+
 ## [1.10.0] - 2026-12-09 — Backoffice admin multi-usage
 
 ### ✨ Fonctionnel
@@ -226,7 +242,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Frontend Tailwind CSS avec Symfony UX (Stimulus, AssetMapper).
 - Automatisation via Symfony CLI (watch Tailwind, services Docker).
 
-[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.10.0...HEAD
+[Unreleased]: https://github.com/gabrielmustiere/nevertime/compare/v1.11.0...HEAD
+[1.11.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/gabrielmustiere/nevertime/compare/v1.7.1...v1.8.0

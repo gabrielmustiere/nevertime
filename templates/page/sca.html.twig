@@ -1,9 +1,9 @@
 {% extends 'bank/base.html.twig' %}
 
-{% block title %}SCA · Nevertime Solutions{% endblock %}
+{% block screen_title %}SCA{% endblock %}
 
 {% block body %}
-    <header class="bg-gradient-to-br from-[#0a2540] to-[#16386b] pb-8 pt-[calc(1.5rem+env(safe-area-inset-top))] text-white">
+    <header class="bg-gradient-to-br from-[#0a2540] to-[#16386b] pb-8 {{ ux_is_native() ? 'pt-5' : 'pt-[calc(1.5rem+env(safe-area-inset-top))]' }} text-white">
       <div class="mx-auto max-w-2xl px-5">
         <div class="flex items-center gap-3">
             <span class="grid size-10 place-items-center rounded-full bg-white/15">
